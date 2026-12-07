@@ -1,2 +1,21 @@
 <h1>{{title}}</h1>
-<p>Welcome to {{title}}</p>
+
+<p>A collection of dreams shared anonymously.</p>
+
+{{#each entries}}
+
+<div class="dream-entry">
+    <h2>{{title}}</h2>
+
+    <p>{{description}}</p>
+
+    <p>Mood: {{mood}}</p>
+
+    <p>Category: {{category}}</p>
+</div>
+
+{{else}}
+
+<p>No dreams have been shared yet.</p>
+
+{{/each}}
