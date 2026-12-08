@@ -9,12 +9,12 @@ dotenv.config();
 
 const mongoose = require("mongoose");
 mongoose
-   .connect(process.env.MONGO_URL)
+   .connect(process.env.MONGODB_URL, { dbName: "dream_diary" })
    .then(function () {
       console.log("Connected to MongoDB!");
    })
    .catch(function (error) {
-      console.log("Error connecting to MongoDB.");
+      console.error("Error connecting to MongoDB:", error.message);
    });
 
 var indexRouter = require("./routes/index");
