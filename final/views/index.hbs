@@ -2,31 +2,62 @@
 
 <p>A collection of dreams shared anonymously.</p>
 
-<form action="/" method="POST">
+<!-- DREAM SUBMISSION FORM -->
+<form id="dreamForm">
+
    <label>
       Title:
-      <input name="title" required />
+      <input name="title" type="text" placeholder="Give your dream a title..." required />
    </label>
 
    <label>
       Description:
-      <textarea name="description" required></textarea>
+      <textarea name="description" placeholder="Describe your dream..." required></textarea>
    </label>
 
    <label>
       Mood:
-      <input name="mood" />
+      <select name="mood" required>
+         <option value="">Select a mood</option>
+         <option value="Happy">Happy</option>
+         <option value="Peaceful">Peaceful</option>
+         <option value="Scared">Scared</option>
+         <option value="Confused">Confused</option>
+         <option value="Excited">Excited</option>
+         <option value="Sad">Sad</option>
+         <option value="Anxious">Mad</option>
+         <option value="Anxious">Anxious</option>
+      </select>
    </label>
 
    <label>
       Category:
-      <input name="category" required />
+      <select name="category" required>
+         <option value="">Select a category</option>
+         <option value="Adventure">Adventure</option>
+         <option value="Nightmare">Nightmare</option>
+         <option value="Flying">Flying</option>
+         <option value="Surreal">Surreal</option>
+         <option value="Everyday Life">Everyday Life</option>
+      </select>
    </label>
-   <button type="submit">Submit</button>
+
+   <button type="submit">Submit Dream</button>
+
 </form>
-{{#each entries}}
+
+<!-- SUCCESS OR ERROR MESSAGE -->
+<p id="formMessage"></p>
+
+<!-- DREAM ARCHIVE -->
+<h1>Dream Archive</h1>
+
+<div id="dreamArchive">
+
+   {{#each entries}}
 
    <div class="dream-entry">
+
       <h2>{{title}}</h2>
 
       <p>{{description}}</p>
@@ -36,8 +67,12 @@
       <p>Category: {{category}}</p>
    </div>
 
-{{else}}
+   {{else}}
 
-   <p>No dreams have been shared yet.</p>
+   <p id="emptyMessage">No dreams have been shared yet.</p>
 
-{{/each}}
+   {{/each}}
+
+</div>
+
+<script src="/stylesheets/javascript/dreamDiary.js"></script>
