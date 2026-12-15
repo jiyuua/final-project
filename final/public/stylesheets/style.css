@@ -183,6 +183,7 @@ button {
 .main-content h1 {
    color: white;
 }
+
 /* ------------------------------
    FORM
 ------------------------------ */
@@ -208,7 +209,7 @@ button {
 .form-container {
    width: 100%;
    max-width: 700px;
-   max-width: 0 auto;
+   margin: 0 auto;
 }
 
 #dreamForm {
@@ -254,6 +255,7 @@ button {
    min-height: 120px;
    resize: vertical;
 }
+
 /* ------------------------------
    DREAM ENTRIES  
 ------------------------------ */
@@ -353,8 +355,94 @@ button {
    border-color: #47387a;
    box-shadow: 0 0 0 3px rgba(71, 56, 122, 0.2);
 }
+
 .dream-title-container {
    display: flex;
    flex-direction: row;
    justify-content: space-between;
+}
+
+
+
+/* ------------------------------
+   MOBILE RESPONSIVE DESIGN
+------------------------------ */
+
+@media screen and (max-width: 600px) {
+
+   /* Main page spacing */
+   .main-content {
+      padding: 15px;
+   }
+
+   /* Intro and form */
+   .intro-container {
+      flex-direction: column;
+      width: 100%;
+      margin: 20px auto;
+      padding: 15px;
+   }
+
+   .intro-text-container {
+      text-align: center;
+      padding: 10px;
+   }
+
+   .form-container {
+      max-width: 100%;
+   }
+
+   #dreamForm {
+      padding: 10px;
+   }
+
+   /* Dream archive: one column */
+   #dreamArchive {
+      grid-template-columns: 1fr;
+      width: 100%;
+      padding: 10px;
+      gap: 15px;
+   }
+
+   /* Archive heading and filters */
+   .dream-title-container {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+   }
+
+   .archive-filters {
+      flex-direction: column;
+      width: 100%;
+   }
+
+   #moodFilter,
+   #categoryFilter,
+   #resetFilters {
+      width: 100%;
+      max-width: 300px;
+   }
+
+   /* Tutorial screen */
+   .tutorial-content {
+      width: 90%;
+      padding: 20px;
+   }
+
+   .tutorial-content h1 {
+      font-size: 30px;
+   }
+
+   .tutorial-content h2 {
+      font-size: 23px;
+   }
+
+   .tutorial-content p {
+      font-size: 16px;
+   }
+
+   .how-it-works {
+      padding: 15px;
+   }
+
 }

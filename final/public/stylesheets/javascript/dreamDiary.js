@@ -62,6 +62,18 @@ dreamForm.addEventListener("submit", async function (event) {
       var dreamDescription = document.createElement("p");
       dreamDescription.textContent = result.entry.description;
 
+      // // Create the mood
+      // var dreamMood = document.createElement("p");
+      // dreamMood.textContent = "Mood: " + result.entry.mood;
+
+      // // Create the category
+      // var dreamCategory = document.createElement("p");
+      // dreamCategory.textContent = "Category: " + result.entry.category;
+
+      // Create the mood and category container
+      var filterContainer = document.createElement("div");
+      filterContainer.classList.add("filter-container");
+
       // Create the mood
       var dreamMood = document.createElement("p");
       dreamMood.textContent = "Mood: " + result.entry.mood;
@@ -70,14 +82,17 @@ dreamForm.addEventListener("submit", async function (event) {
       var dreamCategory = document.createElement("p");
       dreamCategory.textContent = "Category: " + result.entry.category;
 
+      // Add mood and category to their container
+      filterContainer.appendChild(dreamMood);
+      filterContainer.appendChild(dreamCategory);
+
       dreamEntry.dataset.mood = result.entry.mood;
       dreamEntry.dataset.category = result.entry.category;
 
       // Add all the information to the dream entry
       dreamEntry.appendChild(dreamTitle);
       dreamEntry.appendChild(dreamDescription);
-      dreamEntry.appendChild(dreamMood);
-      dreamEntry.appendChild(dreamCategory);
+      dreamEntry.appendChild(filterContainer);
 
       // Add the new dream to the archive
       var dreamArchive = document.getElementById("dreamArchive");
@@ -86,9 +101,6 @@ dreamForm.addEventListener("submit", async function (event) {
       // Clear the form
       dreamForm.reset();
 
-      // Display a success message
-      document.getElementById("formMessage").textContent =
-         "Your dream has been added to the archive!";
    } catch (error) {
       // Display an error message
       document.getElementById("formMessage").textContent =

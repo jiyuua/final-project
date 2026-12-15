@@ -49,21 +49,12 @@
 
             <label>
                ✦ Title:
-               <input
-                  name="title"
-                  type="text"
-                  placeholder="Give your dream a title..."
-                  required
-               />
+               <input name="title" type="text" placeholder="Give your dream a title..." required />
             </label>
 
             <label>
                ✦ Description:
-               <textarea
-                  name="description"
-                  placeholder="Describe your dream..."
-                  required
-               ></textarea>
+               <textarea name="description" placeholder="Describe your dream..." required></textarea>
             </label>
 
             <label>
@@ -136,22 +127,22 @@
 
          {{#each entries}}
 
-            <div class="dream-entry" data-mood="{{mood}}" data-category="{{category}}">
+         <div class="dream-entry" data-mood="{{mood}}" data-category="{{category}}">
 
-               <h2>{{title}}</h2>
+            <h2>{{title}}</h2>
 
-               <p>{{description}}</p>
-               <div class="filter-container">
+            <p>{{description}}</p>
+            <div class="filter-container">
 
-                  <p>Mood: {{mood}}</p>
+               <p>Mood: {{mood}}</p>
 
-                  <p>Category: {{category}}</p>
-               </div>
+               <p>Category: {{category}}</p>
             </div>
+         </div>
 
          {{else}}
 
-            <p id="emptyMessage">No dreams have been shared yet.</p>
+         <p id="emptyMessage">No dreams have been shared yet.</p>
 
          {{/each}}
       </div>
