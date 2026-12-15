@@ -1,3 +1,14 @@
+// Find the tutorial overlay and Explore button
+var tutorialOverlay = document.getElementById("tutorialOverlay");
+var exploreButton = document.getElementById("exploreButton");
+
+// Hide the tutorial when the button is clicked
+exploreButton.addEventListener("click", function () {
+    tutorialOverlay.classList.add("hidden");
+});
+
+
+
 // Find the form
 var dreamForm = document.getElementById("dreamForm");
 

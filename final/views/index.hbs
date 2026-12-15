@@ -1,77 +1,120 @@
-<h1>{{title}}</h1>
+{{!-- TUTORIAL OVERLAY --}}
 
-<p>A collection of dreams shared anonymously.</p>
+<div class="tutorial-overlay" id="tutorialOverlay">
 
-<!-- DREAM SUBMISSION FORM -->
-<form id="dreamForm">
+   <div class="tutorial-content">
 
-   <label>
-      Title:
-      <input name="title" type="text" placeholder="Give your dream a title..." required />
-   </label>
+      <h1>Welcome to Dream Diary</h1>
 
-   <label>
-      Description:
-      <textarea name="description" placeholder="Describe your dream..." required></textarea>
-   </label>
+      <p>
+         A collection of dreams, memories and imagination
+         shared anonymously.
+      </p>
 
-   <label>
-      Mood:
-      <select name="mood" required>
-         <option value="">Select a mood</option>
-         <option value="Happy">Happy</option>
-         <option value="Peaceful">Peaceful</option>
-         <option value="Scared">Scared</option>
-         <option value="Confused">Confused</option>
-         <option value="Excited">Excited</option>
-         <option value="Sad">Sad</option>
-         <option value="Mad">Mad</option>
-         <option value="Anxious">Anxious</option>
-      </select>
-   </label>
+      <div class="how-it-works">
 
-   <label>
-      Category:
-      <select name="category" required>
-         <option value="">Select a category</option>
-         <option value="Adventure">Adventure</option>
-         <option value="Nightmare">Nightmare</option>
-         <option value="Flying">Flying</option>
-         <option value="Surreal">Surreal</option>
-         <option value="Everyday Life">Everyday Life</option>
-      </select>
-   </label>
+         <h2>How It Works</h2>
 
-   <button type="submit">Submit Dream</button>
+         <div class="steps">
+            <p><span>1</span> Share a dream that you remember.</p>
 
-</form>
+            <p><span>2</span> Choose the mood and category that describe it.</p>
 
-<!-- SUCCESS OR ERROR MESSAGE -->
-<p id="formMessage"></p>
+            <p><span>3</span> Explore dreams shared by others.</p>
+         </div>
 
-<!-- DREAM ARCHIVE -->
-<h1>Dream Archive</h1>
+      </div>
 
-<div id="dreamArchive">
+      <button id="exploreButton" type="button">
+         Explore the Archive
+      </button>
 
-   {{#each entries}}
-
-   <div class="dream-entry">
-
-      <h2>{{title}}</h2>
-
-      <p>{{description}}</p>
-
-      <p>Mood: {{mood}}</p>
-
-      <p>Category: {{category}}</p>
    </div>
 
-   {{else}}
+</div>
 
-   <p id="emptyMessage">No dreams have been shared yet.</p>
 
-   {{/each}}
+{{!-- MAIN DREAM DIARY CONTENT--}}
+
+<div class="main-content">
+
+
+   <h1>{{title}}</h1>
+
+   <p>A collection of dreams shared anonymously.</p>
+
+   <!-- DREAM SUBMISSION FORM -->
+   <form id="dreamForm">
+
+      <label>
+         Title:
+         <input name="title" type="text" placeholder="Give your dream a title..." required />
+      </label>
+
+      <label>
+         Description:
+         <textarea name="description" placeholder="Describe your dream..." required></textarea>
+      </label>
+
+      <label>
+         Mood:
+         <select name="mood" required>
+            <option value="">Select a mood</option>
+            <option value="Happy">Happy</option>
+            <option value="Peaceful">Peaceful</option>
+            <option value="Scared">Scared</option>
+            <option value="Confused">Confused</option>
+            <option value="Excited">Excited</option>
+            <option value="Sad">Sad</option>
+            <option value="Mad">Mad</option>
+            <option value="Anxious">Anxious</option>
+         </select>
+      </label>
+
+      <label>
+         Category:
+         <select name="category" required>
+            <option value="">Select a category</option>
+            <option value="Adventure">Adventure</option>
+            <option value="Nightmare">Nightmare</option>
+            <option value="Flying">Flying</option>
+            <option value="Surreal">Surreal</option>
+            <option value="Everyday Life">Everyday Life</option>
+         </select>
+      </label>
+
+      <button type="submit">Submit Dream</button>
+
+   </form>
+
+   <!-- SUCCESS OR ERROR MESSAGE -->
+   <p id="formMessage"></p>
+
+   <!-- DREAM ARCHIVE -->
+   <h1>Dream Archive</h1>
+
+   <div id="dreamArchive">
+
+      {{#each entries}}
+
+      <div class="dream-entry">
+
+         <h2>{{title}}</h2>
+
+         <p>{{description}}</p>
+
+         <p>Mood: {{mood}}</p>
+
+         <p>Category: {{category}}</p>
+      </div>
+
+      {{else}}
+
+      <p id="emptyMessage">No dreams have been shared yet.</p>
+
+      {{/each}}
+
+   </div>
 
 </div>
 

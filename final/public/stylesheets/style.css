@@ -1,8 +1,172 @@
-body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+/* ------------------------------
+   GENERAL PAGE STYLING
+------------------------------ */
+
+* {
+  box-sizing: border-box;
 }
 
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #F3EFF8;
+  color: #30283D;
+}
+
+
+/* ------------------------------
+   TYPOGRAPHY
+------------------------------ */
+
+h1,
+h2,
+h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: normal;
+}
+
+
+/* ------------------------------
+   LINKS
+------------------------------ */
+
 a {
-  color: #00B7FF;
+  color: #8D78B5;
+  text-decoration: none;
+}
+
+
+/* ------------------------------
+   BUTTONS
+------------------------------ */
+
+button {
+  font-family: Arial, Helvetica, sans-serif;
+  cursor: pointer;
+}
+
+
+/* ------------------------------
+   TUTORIAL OVERLAY
+------------------------------ */
+
+.tutorial-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 1000;
+
+  /* Background image */
+  background-image:
+    linear-gradient(rgba(35, 25, 55, 0.25),
+      rgba(35, 25, 55, 0.4)),
+    url("/stylesheets/images/dream-background.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* Fade-out transition */
+  transition: opacity 0.6s ease;
+}
+
+
+/* ------------------------------
+   TUTORIAL CONTENT
+------------------------------ */
+
+.tutorial-content {
+  max-width: 700px;
+  padding: 40px;
+  text-align: center;
+  color: white;
+  background-color: rgba(35, 25, 55, 0.65);
+  border-radius: 15px;
+}
+
+.tutorial-content h1 {
+  font-size: 42px;
+}
+
+.tutorial-content h2 {
+  margin-top: 35px;
+  font-size: 30px;
+}
+
+.tutorial-content p {
+  line-height: 1.7;
+  font-size: 20px;
+}
+
+
+/* ------------------------------
+   HOW IT WORKS BOX
+------------------------------ */
+
+.how-it-works {
+  margin-top: 30px;
+  padding: 30px;
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+}
+
+.how-it-works h2 {
+  margin-top: 0;
+}
+
+.steps {
+  text-align: left;
+}
+
+.steps p {
+  margin: 15px 0;
+}
+
+.steps span {
+  margin-right: 12px;
+  font-weight: bold;
+  color: #E8DDF5;
+}
+
+
+/* ------------------------------
+   EXPLORE BUTTON
+------------------------------ */
+
+#exploreButton {
+  margin-top: 25px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 25px;
+  background-color: #6917d5;
+  color: #f1eff4;
+  font-size: 15px;
+
+}
+
+/* ------------------------------
+   EXPLORE BUTTON HOVER
+------------------------------ */
+
+#exploreButton:hover {
+  background-color: #d2b3f5;
+  transform: scale(1.05);
+  transition: 0.3s ease;
+}
+
+/* ------------------------------
+   TUTORIAL FADE OUT
+------------------------------ */
+
+.tutorial-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
 }
