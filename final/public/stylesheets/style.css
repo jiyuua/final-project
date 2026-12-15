@@ -3,17 +3,24 @@
 ------------------------------ */
 
 * {
-  box-sizing: border-box;
+   box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  padding: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: #F3EFF8;
-  color: #30283D;
-}
+   margin: 0;
+   padding: 0;
+   font-family: Arial, Helvetica, sans-serif;
+   background-color: #f3eff8;
+   color: #30283d;
+   /* Background image */
+   background-image:
+      linear-gradient(rgba(35, 25, 55, 0.25), rgba(35, 25, 55, 0.4)),
+      url("/stylesheets/images/dream-background.png");
 
+   background-size: cover;
+   background-position: center;
+   background-repeat: no-repeat;
+}
 
 /* ------------------------------
    TYPOGRAPHY
@@ -22,144 +29,138 @@ body {
 h1,
 h2,
 h3 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: normal;
+   font-family: Georgia, "Times New Roman", serif;
+   font-weight: normal;
 }
-
 
 /* ------------------------------
    LINKS
 ------------------------------ */
 
 a {
-  color: #8D78B5;
-  text-decoration: none;
+   color: #8d78b5;
+   text-decoration: none;
 }
-
 
 /* ------------------------------
    BUTTONS
 ------------------------------ */
 
 button {
-  font-family: Arial, Helvetica, sans-serif;
-  cursor: pointer;
+   font-family: Arial, Helvetica, sans-serif;
+   cursor: pointer;
 }
-
 
 /* ------------------------------
    TUTORIAL OVERLAY
 ------------------------------ */
 
 .tutorial-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
-  z-index: 1000;
+   position: fixed;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100vh;
+   z-index: 1000;
 
-  /* Background image */
-  background-image:
-    linear-gradient(rgba(35, 25, 55, 0.25),
-      rgba(35, 25, 55, 0.4)),
-    url("/stylesheets/images/dream-background.png");
+   /* Background image */
+   background-image:
+      linear-gradient(rgba(35, 25, 55, 0.25), rgba(35, 25, 55, 0.4)),
+      url("/stylesheets/images/dream-background.png");
 
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+   background-size: cover;
+   background-position: center;
+   background-repeat: no-repeat;
 
-  display: flex;
-  justify-content: center;
-  align-items: center;
+   display: flex;
+   justify-content: center;
+   align-items: center;
 
-  /* Fade-out transition */
-  transition: opacity 0.6s ease;
+   /* Fade-out transition */
+   transition: opacity 0.6s ease;
 }
-
 
 /* ------------------------------
    TUTORIAL CONTENT
 ------------------------------ */
 
 .tutorial-content {
-  max-width: 700px;
-  padding: 40px;
-  text-align: center;
-  color: white;
-  background-color: rgba(35, 25, 55, 0.65);
-  border-radius: 15px;
+   max-width: 700px;
+   padding: 40px;
+   text-align: center;
+   color: white;
+   background-color: rgba(35, 25, 55, 0.65);
+   border-radius: 15px;
 }
 
 .tutorial-content h1 {
-  font-size: 42px;
+   font-size: 42px;
 }
 
 .tutorial-content h2 {
-  margin-top: 35px;
-  font-size: 30px;
+   margin-top: 35px;
+   font-size: 30px;
 }
 
 .tutorial-content p {
-  line-height: 1.7;
-  font-size: 20px;
+   line-height: 1.7;
+   font-size: 20px;
 }
-
 
 /* ------------------------------
    HOW IT WORKS BOX
 ------------------------------ */
 
 .how-it-works {
-  margin-top: 30px;
-  padding: 30px;
-  background-color: rgba(255, 255, 255, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 12px;
+   margin-top: 30px;
+   padding: 30px;
+   background-color: rgba(255, 255, 255, 0.15);
+   border: 1px solid rgba(255, 255, 255, 0.25);
+   border-radius: 12px;
 }
 
 .how-it-works h2 {
-  margin-top: 0;
+   margin-top: 0;
 }
 
 .steps {
-  text-align: left;
+   text-align: left;
 }
 
 .steps p {
-  margin: 15px 0;
+   margin: 15px 0;
 }
 
 .steps span {
-  margin-right: 12px;
-  font-weight: bold;
-  color: #E8DDF5;
+   margin-right: 12px;
+   font-weight: bold;
+   color: #e8ddf5;
 }
-
 
 /* ------------------------------
    EXPLORE BUTTON
 ------------------------------ */
 
-#exploreButton {
-  margin-top: 25px;
-  padding: 14px 28px;
-  border: none;
-  border-radius: 25px;
-  background-color: #6917d5;
-  color: #f1eff4;
-  font-size: 15px;
-
+#exploreButton,
+#dreamForm button {
+   margin-top: 25px;
+   padding: 14px 28px;
+   border: none;
+   border-radius: 25px;
+   background-color: #47387a;
+   color: #f1eff4;
+   font-size: 15px;
 }
 
 /* ------------------------------
    EXPLORE BUTTON HOVER
 ------------------------------ */
 
-#exploreButton:hover {
-  background-color: #d2b3f5;
-  transform: scale(1.05);
-  transition: 0.3s ease;
+#exploreButton:hover,
+#dreamForm button:hover {
+   background-color: #d2b3f5;
+   transform: scale(1.05);
+   transition: 0.3s ease;
 }
 
 /* ------------------------------
@@ -167,6 +168,193 @@ button {
 ------------------------------ */
 
 .tutorial-overlay.hidden {
-  opacity: 0;
-  pointer-events: none;
+   opacity: 0;
+   pointer-events: none;
+}
+
+/* ------------------------------
+   MAIN
+------------------------------ */
+.main-content {
+   max-width: 100%;
+   padding: 40px;
+}
+
+.main-content h1 {
+   color: white;
+}
+/* ------------------------------
+   FORM
+------------------------------ */
+.intro-container {
+   background-color: #f1dcf0cc;
+   margin: 5%;
+   border-radius: 15px;
+
+   display: flex;
+   flex-direction: row;
+   justify-content: space-evenly;
+}
+
+.intro-text-container {
+   flex-direction: column;
+   align-content: center;
+}
+
+.intro-text-container h2 {
+   font-weight: bold;
+}
+
+.form-container {
+   width: 100%;
+   max-width: 700px;
+   max-width: 0 auto;
+}
+
+#dreamForm {
+   display: flex;
+   flex-direction: column;
+   gap: 10px;
+   width: 100%;
+   padding: 24px;
+   margin: 0 auto;
+   box-sizing: border-box;
+}
+
+#dreamForm label {
+   display: flex;
+   flex-direction: column;
+   gap: 5px;
+   padding: 10px;
+   width: 100%;
+   font-weight: bold;
+}
+
+#dreamForm input,
+#dreamForm textarea,
+#dreamForm select {
+   background-color: #f1dcf0;
+   width: 100%;
+   padding: 12px;
+   border: 1px solid #d2b3f5;
+   border-radius: 15px;
+   box-sizing: border-box;
+   font-size: 15px;
+}
+
+#dreamForm input,
+#dreamForm textarea,
+#dreamForm select {
+   outline: none;
+   border-color: #47387a;
+   box-shadow: 0 0 0 3px rgba(71, 56, 122, 0.2);
+}
+
+#dreamForm textarea {
+   min-height: 120px;
+   resize: vertical;
+}
+/* ------------------------------
+   DREAM ENTRIES  
+------------------------------ */
+#dreamArchive {
+   margin: 1%;
+
+   display: grid;
+   grid-template-columns: repeat(3, minmax(0, 1fr));
+   gap: 20px;
+}
+
+.dream-archive-container {
+   width: 100%;
+   display: block;
+}
+
+.intro-container,
+#dreamArchive {
+   width: 90%;
+   margin: 0 auto;
+   padding: 2%;
+   box-sizing: border-box;
+}
+
+.dream-entry {
+   background-color: #f1dcf0;
+   padding: 20px;
+   border-radius: 15px;
+   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+   min-width: 0;
+}
+
+.dream-entry h2 {
+   margin-top: 0;
+   font-weight: bold;
+}
+
+.dream-entry p {
+   margin-bottom: 8px;
+}
+
+.filter-container {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 20px;
+   justify-content: center;
+}
+
+.filter-container p {
+   background-color: #805aba;
+   color: white;
+   margin: 0;
+   padding: 8px 14px;
+   border-radius: 20px;
+   font-size: 14px;
+}
+
+.archive-filters {
+   display: flex;
+   gap: 15px;
+   justify-content: center;
+   align-items: center;
+   margin: 20px 0;
+   flex-wrap: wrap;
+}
+
+#resetFilters {
+   padding: 14px 28px;
+   border: none;
+   border-radius: 25px;
+   background-color: #47387a;
+   color: #f1eff4;
+   font-size: 15px;
+}
+
+#resetFilters:hover {
+   background-color: #d2b3f5;
+   transform: scale(1.05);
+   transition: 0.3s ease;
+}
+
+#moodFilter,
+#categoryFilter {
+   min-width: 180px;
+   padding: 12px 16px;
+   background-color: #f1dcf0;
+   border: 1px solid #d2b3f5;
+   border-radius: 15px;
+   color: #47387a;
+   font-size: 15px;
+   cursor: pointer;
+}
+
+#moodFilter:focus,
+#categoryFilter:focus {
+   outline: none;
+   border-color: #47387a;
+   box-shadow: 0 0 0 3px rgba(71, 56, 122, 0.2);
+}
+.dream-title-container {
+   display: flex;
+   flex-direction: row;
+   justify-content: space-between;
 }

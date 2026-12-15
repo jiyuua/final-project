@@ -1,4 +1,4 @@
-{{!-- TUTORIAL OVERLAY --}}
+{{! TUTORIAL OVERLAY }}
 
 <div class="tutorial-overlay" id="tutorialOverlay">
 
@@ -7,8 +7,7 @@
       <h1>Welcome to Dream Diary</h1>
 
       <p>
-         A collection of dreams, memories and imagination
-         shared anonymously.
+         A collection of dreams, memories and imagination shared anonymously.
       </p>
 
       <div class="how-it-works">
@@ -33,86 +32,129 @@
 
 </div>
 
-
-{{!-- MAIN DREAM DIARY CONTENT--}}
+{{! MAIN DREAM DIARY CONTENT}}
 
 <div class="main-content">
 
-
    <h1>{{title}}</h1>
+   <div class="intro-container">
+      <div class="intro-text-container">
+         <h2>What did you dream about?</h2>
+         <p>A collection of dreams shared anonymously.</p>
+      </div>
+      <div class="form-container">
 
-   <p>A collection of dreams shared anonymously.</p>
+         <!-- DREAM SUBMISSION FORM -->
+         <form id="dreamForm">
 
-   <!-- DREAM SUBMISSION FORM -->
-   <form id="dreamForm">
+            <label>
+               ✦ Title:
+               <input
+                  name="title"
+                  type="text"
+                  placeholder="Give your dream a title..."
+                  required
+               />
+            </label>
 
-      <label>
-         Title:
-         <input name="title" type="text" placeholder="Give your dream a title..." required />
-      </label>
+            <label>
+               ✦ Description:
+               <textarea
+                  name="description"
+                  placeholder="Describe your dream..."
+                  required
+               ></textarea>
+            </label>
 
-      <label>
-         Description:
-         <textarea name="description" placeholder="Describe your dream..." required></textarea>
-      </label>
+            <label>
+               ✦ Mood:
+               <select name="mood" required>
+                  <option value="">Select a mood</option>
+                  <option value="Happy">Happy</option>
+                  <option value="Peaceful">Peaceful</option>
+                  <option value="Scared">Scared</option>
+                  <option value="Confused">Confused</option>
+                  <option value="Excited">Excited</option>
+                  <option value="Sad">Sad</option>
+                  <option value="Mad">Mad</option>
+                  <option value="Anxious">Anxious</option>
+               </select>
+            </label>
 
-      <label>
-         Mood:
-         <select name="mood" required>
-            <option value="">Select a mood</option>
-            <option value="Happy">Happy</option>
-            <option value="Peaceful">Peaceful</option>
-            <option value="Scared">Scared</option>
-            <option value="Confused">Confused</option>
-            <option value="Excited">Excited</option>
-            <option value="Sad">Sad</option>
-            <option value="Mad">Mad</option>
-            <option value="Anxious">Anxious</option>
-         </select>
-      </label>
+            <label>
+               ✦ Category:
+               <select name="category" required>
+                  <option value="">Select a category</option>
+                  <option value="Adventure">Adventure</option>
+                  <option value="Nightmare">Nightmare</option>
+                  <option value="Flying">Flying</option>
+                  <option value="Surreal">Surreal</option>
+                  <option value="Everyday Life">Everyday Life</option>
+               </select>
+            </label>
 
-      <label>
-         Category:
-         <select name="category" required>
-            <option value="">Select a category</option>
-            <option value="Adventure">Adventure</option>
-            <option value="Nightmare">Nightmare</option>
-            <option value="Flying">Flying</option>
-            <option value="Surreal">Surreal</option>
-            <option value="Everyday Life">Everyday Life</option>
-         </select>
-      </label>
+            <button type="submit">Submit Dream</button>
 
-      <button type="submit">Submit Dream</button>
-
-   </form>
+         </form>
+      </div>
+   </div>
 
    <!-- SUCCESS OR ERROR MESSAGE -->
    <p id="formMessage"></p>
 
    <!-- DREAM ARCHIVE -->
-   <h1>Dream Archive</h1>
+   <div class="dream-archive-container">
+      <div class="dream-title-container">
+         <h1>Dream Archive</h1>
 
-   <div id="dreamArchive">
+         <div class="archive-filters">
+            <select id="moodFilter">
+               <option value="">All moods</option>
+               <option value="Happy">Happy</option>
+               <option value="Peaceful">Peaceful</option>
+               <option value="Scared">Scared</option>
+               <option value="Confused">Confused</option>
+               <option value="Excited">Excited</option>
+               <option value="Sad">Sad</option>
+               <option value="Mad">Mad</option>
+               <option value="Anxious">Anxious</option>
+            </select>
 
-      {{#each entries}}
+            <select id="categoryFilter">
+               <option value="">All categories</option>
+               <option value="Adventure">Adventure</option>
+               <option value="Nightmare">Nightmare</option>
+               <option value="Flying">Flying</option>
+               <option value="Surreal">Surreal</option>
+               <option value="Everyday Life">Everyday Life</option>
+            </select>
 
-      <div class="dream-entry">
-
-         <h2>{{title}}</h2>
-
-         <p>{{description}}</p>
-
-         <p>Mood: {{mood}}</p>
-
-         <p>Category: {{category}}</p>
+            <button id="resetFilters" type="button">Reset</button>
+         </div>
       </div>
+      <div id="dreamArchive">
 
-      {{else}}
+         {{#each entries}}
 
-      <p id="emptyMessage">No dreams have been shared yet.</p>
+            <div class="dream-entry" data-mood="{{mood}}" data-category="{{category}}">
 
-      {{/each}}
+               <h2>{{title}}</h2>
+
+               <p>{{description}}</p>
+               <div class="filter-container">
+
+                  <p>Mood: {{mood}}</p>
+
+                  <p>Category: {{category}}</p>
+               </div>
+            </div>
+
+         {{else}}
+
+            <p id="emptyMessage">No dreams have been shared yet.</p>
+
+         {{/each}}
+      </div>
 
    </div>
 
