@@ -6,6 +6,7 @@ html,
 body {
    overflow-x: hidden;
    width: 100%;
+   font-family: Arial, Helvetica, sans-serif;
 }
 
 * {
@@ -15,7 +16,6 @@ body {
 body {
    margin: 0;
    padding: 0;
-   font-family: Arial, Helvetica, sans-serif;
    background-color: #f3eff8;
    color: #30283d;
    /* Background image */
@@ -364,6 +364,10 @@ button {
    min-width: 0;
 }
 
+.dream-entry[hidden] {
+   display: none;
+}
+
 .dream-entry {
    cursor: pointer;
 }
@@ -383,6 +387,7 @@ button {
 }
 
 .dream-description {
+   padding: 1%;
    flex: 1;
    min-height: 0;
    overflow-y: auto;
@@ -393,7 +398,7 @@ button {
    display: flex;
    flex-wrap: wrap;
    gap: 20px;
-   justify-content: center;
+   justify-content: flex-start;
    margin-top: auto;
 }
 
@@ -457,16 +462,22 @@ button {
 }
 
 /* custom scroll bar */
+.dream-description::-webkit-scrollbar {
+   width: 10px;
+}
+
 #dreamDetailDescription::-webkit-scrollbar {
    width: 20px;
 }
 
+.dream-description::-webkit-scrollbar-track,
 #dreamDetailDescription::-webkit-scrollbar-track {
    border-radius: 8px;
    background-color: #e7e7e7;
    border: 1px solid #cacaca;
 }
 
+.dream-description::-webkit-scrollbar-thumb,
 #dreamDetailDescription::-webkit-scrollbar-thumb {
    border-radius: 8px;
    background-color: #805aba;
