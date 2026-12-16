@@ -135,3 +135,72 @@ function filterDreams() {
 
 moodFilter.addEventListener("change", filterDreams);
 categoryFilter.addEventListener("change", filterDreams);
+
+
+// RANDOM DREAM OF THE DAY
+
+// Find the random dream button and display area
+var randomDreamButton = document.getElementById("randomDreamButton");
+var randomDreamDisplay = document.getElementById("randomDreamDisplay");
+
+// Listen for a click on the random dream button
+randomDreamButton.addEventListener("click", function () {
+
+   // Get all dream entries that are currently visible
+   var visibleDreams = document.querySelectorAll(
+      "#dreamArchive .dream-entry:not([hidden])"
+   );
+
+   // Check if there are any dreams to display
+   if (visibleDreams.length === 0) {
+      randomDreamDisplay.textContent = "No dreams available to discover!";
+      randomDreamDisplay.hidden = false;
+      return;
+   }
+
+   // Pick a random dream from the visible entries
+   var randomIndex = Math.floor(Math.random() * visibleDreams.length);
+   var selectedDream = visibleDreams[randomIndex];
+
+   // Get the title and description of the selected dream
+   var dreamTitle = selectedDream.querySelector("h2").textContent;
+   var dreamDescription = selectedDream.querySelector("p").textContent;
+   var dreamMood = selectedDream.dataset.mood;
+   var dreamCategory = selectedDream.dataset.category;
+
+   // Clear the previous random dream
+   randomDreamDisplay.innerHTML = "";
+
+   // Create the title
+   var title = document.createElement("h3");
+   title.textContent = dreamTitle;
+
+   // Create the description
+   var description = document.createElement("p");
+   description.textContent = dreamDescription;
+
+   // Create the mood and category container
+   var filterContainer = document.createElement("div");
+   filterContainer.classList.add("filter-container");
+
+   // Create the mood
+   var mood = document.createElement("p");
+   mood.textContent = "Mood: " + dreamMood;
+
+   // Create the category
+   var category = document.createElement("p");
+   category.textContent = "Category: " + dreamCategory;
+
+   // Add mood and category to their container
+   filterContainer.appendChild(mood);
+   filterContainer.appendChild(category);
+
+   // Add the dream information to the display
+   randomDreamDisplay.appendChild(title);
+   randomDreamDisplay.appendChild(description);
+   randomDreamDisplay.appendChild(filterContainer);
+
+   // Show the selected dream
+   randomDreamDisplay.hidden = false;
+
+});
