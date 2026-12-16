@@ -1,5 +1,10 @@
 # MEDP33100 - Final Project: Public Archive
 
+## Team members
+
+- Rubi Perez Guzman
+- Jin Wang
+
 ## Live Demo
 
 - Include a link to the live version of the project hosted on Render.
@@ -12,7 +17,7 @@ Dream Diary is an interactive, anonymous online archive where people can share a
 
 Visitors can submit a dream by providing a title, description, mood and category. Submitted dreams are stored in a MongoDB database and displayed in the public archive, allowing visitors to explore the different experiences shared by the community.
 
-The website also includes interactive elements such as mood and category filters, a tutorial screen and background music to create an immersive experience.
+The website also includes interactive elements such as mood and category filters, dream randomizer, a tutorial screen and background music to create an immersive experience.
 
 ## Endpoints
 
@@ -25,10 +30,10 @@ The project uses an Express API to communicate with the MongoDB database.
 ## Technologies Used
 
 - List the technologies and tools used in the project:
-    - **Languages**: HTML, CSS, JavaScript, Handlebars(hbs)
-    - **Backend**: Node.js, Express.js
-    - **Database**: MongoDB Atlas
-    - **Deployment** Render
+   - **Languages**: HTML, CSS, JavaScript, Handlebars(hbs)
+   - **Backend**: Node.js, Express.js
+   - **Database**: MongoDB Atlas
+   - **Deployment** Render
 
 ## Credits
 
@@ -38,8 +43,13 @@ The project uses an Express API to communicate with the MongoDB database.
 - Class notes
 - Pixabay for background music
 - Pintrest for background image
+- [Shooting Stars Animation](https://codepen.io/delroyprithvi/pen/LYyJROR)
+- [Glow Effect](https://cssbud.com/css-generator/css-glow-generator/)
 
 ## Future Enhancements
 
 - List any features you would’ve liked to add if given more time
 
+- Search bar for improved filtering
+- Update entries model to have dates for when entry is created
+- Add more categories and moods for further customization
