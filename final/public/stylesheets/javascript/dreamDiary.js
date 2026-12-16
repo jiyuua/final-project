@@ -242,8 +242,8 @@ randomDreamButton.addEventListener("click", function () {
 
    // Add the dream information to the display
    randomDreamDisplay.appendChild(title);
-   randomDreamDisplay.appendChild(description);
    randomDreamDisplay.appendChild(filterContainer);
+   randomDreamDisplay.appendChild(description);
 
    // Show the selected dream with an animation
    randomDreamDisplay.hidden = false;
