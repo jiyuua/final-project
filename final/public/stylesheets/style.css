@@ -2,6 +2,12 @@
    GENERAL PAGE STYLING
 ------------------------------ */
 
+html,
+body {
+   overflow-x: hidden;
+   width: 100%;
+}
+
 * {
    box-sizing: border-box;
 }
@@ -26,12 +32,18 @@ body {
    TYPOGRAPHY
 ------------------------------ */
 
-h1,
-h2,
-h3 {
+h1 {
+   font-family: Georgia, "Times New Roman", serif;
+   font-weight: normal;
+   text-align: center;
+   font-size: 50px;
+}
+
+h2 h3 {
    font-family: Georgia, "Times New Roman", serif;
    font-weight: normal;
 }
+
 
 /* ------------------------------
    LINKS
