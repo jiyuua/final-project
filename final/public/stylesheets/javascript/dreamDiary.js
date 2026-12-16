@@ -209,3 +209,20 @@ randomDreamButton.addEventListener("click", function () {
    randomDreamDisplay.classList.add("show-dream");
 
 });
+
+// BACKGROUND MUSIC
+var backgroundMusic = document.getElementById("backgroundMusic");
+var musicButton = document.getElementById("musicButton");
+
+// Play or pause the background music
+musicButton.addEventListener("click", function () {
+
+   if (backgroundMusic.paused) {
+      backgroundMusic.play();
+      musicButton.textContent = "♫ Music On";
+   } else {
+      backgroundMusic.pause();
+      musicButton.textContent = "♫ Play Music";
+   }
+
+});
