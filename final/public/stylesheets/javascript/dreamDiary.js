@@ -9,6 +9,7 @@ exploreButton.addEventListener("click", function () {
 
 // Find the form
 var dreamForm = document.getElementById("dreamForm");
+var dreamArchive = document.getElementById("dreamArchive");
 
 // Listen for form submission
 dreamForm.addEventListener("submit", async function (event) {
@@ -53,6 +54,9 @@ dreamForm.addEventListener("submit", async function (event) {
       // Create a new dream entry
       var dreamEntry = document.createElement("div");
       dreamEntry.classList.add("dream-entry");
+      dreamEntry.setAttribute("role", "button");
+      dreamEntry.setAttribute("tabindex", "0");
+      dreamEntry.setAttribute("aria-haspopup", "dialog");
 
       // Create the dream title
       var dreamTitle = document.createElement("h2");
@@ -60,6 +64,7 @@ dreamForm.addEventListener("submit", async function (event) {
 
       // Create the dream description
       var dreamDescription = document.createElement("p");
+      dreamDescription.classList.add("dream-description");
       dreamDescription.textContent = result.entry.description;
 
       // // Create the mood
@@ -94,13 +99,14 @@ dreamForm.addEventListener("submit", async function (event) {
       dreamEntry.appendChild(dreamDescription);
       dreamEntry.appendChild(filterContainer);
 
+      // shooting star popup
+      popupOpen();
+
       // Add the new dream to the archive
-      var dreamArchive = document.getElementById("dreamArchive");
       dreamArchive.prepend(dreamEntry);
 
       // Clear the form
       dreamForm.reset();
-
    } catch (error) {
       // Display an error message
       document.getElementById("formMessage").textContent =
@@ -136,6 +142,46 @@ function filterDreams() {
 moodFilter.addEventListener("change", filterDreams);
 categoryFilter.addEventListener("change", filterDreams);
 
+var dreamDetailDialog = document.getElementById("dreamDetailDialog");
+
+// open up selected entry
+function openDreamDetails(entry) {
+   document.getElementById("dreamDetailTitle").textContent =
+      entry.querySelector("h2").textContent;
+   document.getElementById("dreamDetailDescription").textContent =
+      entry.querySelector(".dream-description").textContent;
+   document.getElementById("dreamDetailMood").textContent = entry.dataset.mood;
+   document.getElementById("dreamDetailCategory").textContent = entry.dataset.category;
+
+   dreamDetailDialog.showModal();
+}
+
+dreamArchive.addEventListener("click", function (event) {
+   var entry = event.target.closest(".dream-entry");
+
+   if (entry) {
+      openDreamDetails(entry);
+   }
+});
+
+dreamArchive.addEventListener("keydown", function (event) {
+   if (event.key !== "Enter" && event.key !== " ") {
+      return;
+   }
+
+   var entry = event.target.closest(".dream-entry");
+
+   if (!entry || event.target !== entry) {
+      return;
+   }
+
+   event.preventDefault();
+   openDreamDetails(entry);
+});
+
+document.getElementById("closeDreamDetail").addEventListener("click", function () {
+   dreamDetailDialog.close();
+});
 
 // RANDOM DREAM OF THE DAY
 
@@ -145,10 +191,9 @@ var randomDreamDisplay = document.getElementById("randomDreamDisplay");
 
 // Listen for a click on the random dream button
 randomDreamButton.addEventListener("click", function () {
-
    // Get all dream entries that are currently visible
    var visibleDreams = document.querySelectorAll(
-      "#dreamArchive .dream-entry:not([hidden])"
+      "#dreamArchive .dream-entry:not([hidden])",
    );
 
    // Check if there are any dreams to display
@@ -207,7 +252,6 @@ randomDreamButton.addEventListener("click", function () {
    randomDreamDisplay.classList.remove("show-dream");
    void randomDreamDisplay.offsetWidth;
    randomDreamDisplay.classList.add("show-dream");
-
 });
 
 // BACKGROUND MUSIC
@@ -216,7 +260,6 @@ var musicButton = document.getElementById("musicButton");
 
 // Play or pause the background music
 musicButton.addEventListener("click", function () {
-
    if (backgroundMusic.paused) {
       backgroundMusic.play();
       musicButton.textContent = "♫ Music On";
@@ -224,5 +267,24 @@ musicButton.addEventListener("click", function () {
       backgroundMusic.pause();
       musicButton.textContent = "♫ Play Music";
    }
-
 });
+
+// shooting star loading popup
+var popupTimer;
+
+function popupOpen() {
+   var popup = document.getElementById("loadingPopup");
+
+   // reset any previous timer
+   window.clearTimeout(popupTimer);
+   // change popup visibility
+   popup.hidden = false;
+
+   // timer is 1.8 secs
+   popupTimer = window.setTimeout(popupClose, 1800);
+}
+
+function popupClose() {
+   window.clearTimeout(popupTimer);
+   document.getElementById("loadingPopup").hidden = true;
+}
