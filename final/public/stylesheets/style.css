@@ -424,6 +424,31 @@ button {
 }
 
 
+/* DREAM CARD HOVER ANIMATION */
+.dream-entry {
+   transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dream-entry:hover {
+   transform: translateY(-8px);
+   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+   border: darkorchid solid 5px;
+}
+
+/* BUTTON HOVER ANIMATIONS */
+button {
+   transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+button:hover {
+   background-color: #d2b3f5;
+   color: #30283d;
+   transform: scale(1.05);
+}
+
+
+
+
 
 /* ------------------------------
    MOBILE RESPONSIVE DESIGN
@@ -523,4 +548,22 @@ button {
    #randomDreamDisplay {
       padding: 15px;
    }
+}
+
+
+/* DREAM-GO-ROUND REVEAL ANIMATION */
+@keyframes dreamReveal {
+   from {
+      opacity: 0;
+      transform: translateY(15px);
+   }
+
+   to {
+      opacity: 1;
+      transform: translateY(0);
+   }
+}
+
+#randomDreamDisplay.show-dream {
+   animation: dreamReveal 0.7s ease;
 }

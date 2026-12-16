@@ -200,7 +200,12 @@ randomDreamButton.addEventListener("click", function () {
    randomDreamDisplay.appendChild(description);
    randomDreamDisplay.appendChild(filterContainer);
 
-   // Show the selected dream
+   // Show the selected dream with an animation
    randomDreamDisplay.hidden = false;
+
+   // Restart the animation each time the button is clicked
+   randomDreamDisplay.classList.remove("show-dream");
+   void randomDreamDisplay.offsetWidth;
+   randomDreamDisplay.classList.add("show-dream");
 
 });
