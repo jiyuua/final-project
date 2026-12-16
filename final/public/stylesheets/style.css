@@ -44,7 +44,6 @@ h2 h3 {
    font-weight: normal;
 }
 
-
 /* ------------------------------
    LINKS
 ------------------------------ */
@@ -268,7 +267,6 @@ button {
    resize: vertical;
 }
 
-
 /* ------------------------------
    RANDOM DREAM OF THE DAY
 ------------------------------ */
@@ -354,11 +352,25 @@ button {
 }
 
 .dream-entry {
+   display: flex;
+   flex-direction: column;
+   box-sizing: border-box;
+   height: 300px;
+   overflow: hidden;
    background-color: #f1dcf0;
    padding: 20px;
    border-radius: 15px;
    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
    min-width: 0;
+}
+
+.dream-entry {
+   cursor: pointer;
+}
+
+.dream-entry:focus-visible {
+   outline: 3px solid #47387a;
+   outline-offset: 3px;
 }
 
 .dream-entry h2 {
@@ -370,11 +382,19 @@ button {
    margin-bottom: 8px;
 }
 
+.dream-description {
+   flex: 1;
+   min-height: 0;
+   overflow-y: auto;
+   overflow-wrap: anywhere;
+}
+
 .filter-container {
    display: flex;
    flex-wrap: wrap;
    gap: 20px;
    justify-content: center;
+   margin-top: auto;
 }
 
 .filter-container p {
@@ -384,6 +404,99 @@ button {
    padding: 8px 14px;
    border-radius: 20px;
    font-size: 14px;
+}
+
+.dream-detail-dialog {
+   position: fixed;
+   inset: 0;
+   width: 100vw;
+   height: 100vh;
+   max-width: none;
+   max-height: none;
+   margin: 0;
+   padding: clamp(24px, 6vw, 72px);
+   box-sizing: border-box;
+   overflow-y: auto;
+   border: 0;
+   background: #171126;
+   color: #f1eff4;
+}
+
+.dream-detail-dialog::backdrop {
+   background: rgba(0, 0, 0, 0.75);
+}
+
+.dream-detail-content {
+   position: relative;
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   width: 100%;
+   max-width: 900px;
+   min-height: 100%;
+   margin: 0 auto;
+}
+
+#dreamDetailTitle {
+   margin: 0 56px 24px 0;
+   color: #d2b3f5;
+   font-size: clamp(2rem, 5vw, 3.5rem);
+   overflow-wrap: anywhere;
+}
+
+#dreamDetailDescription {
+   margin: 0 0 32px;
+   padding: 1%;
+   max-height: 60vh;
+   font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+   line-height: 1.7;
+   white-space: pre-wrap;
+   overflow-y: auto;
+   overscroll-behavior: contain;
+   overflow-wrap: anywhere;
+}
+
+/* custom scroll bar */
+#dreamDetailDescription::-webkit-scrollbar {
+   width: 20px;
+}
+
+#dreamDetailDescription::-webkit-scrollbar-track {
+   border-radius: 8px;
+   background-color: #e7e7e7;
+   border: 1px solid #cacaca;
+}
+
+#dreamDetailDescription::-webkit-scrollbar-thumb {
+   border-radius: 8px;
+   background-color: #805aba;
+}
+
+.dream-detail-meta {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 12px;
+}
+
+.dream-detail-meta p {
+   margin: 0;
+   padding: 8px 14px;
+   border-radius: 20px;
+   background: #805aba;
+}
+
+.dream-detail-close {
+   position: absolute;
+   top: 0;
+   right: 0;
+   width: 44px;
+   height: 44px;
+   border: 0;
+   border-radius: 50%;
+   background: #805aba;
+   color: white;
+   font-size: 28px;
+   cursor: pointer;
 }
 
 .archive-filters {
@@ -435,21 +548,27 @@ button {
    justify-content: space-between;
 }
 
-
 /* DREAM CARD HOVER ANIMATION */
 .dream-entry {
-   transition: transform 0.3s ease, box-shadow 0.3s ease;
+   transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
 }
 
 .dream-entry:hover {
-   transform: translateY(-8px);
-   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-   border: darkorchid solid 5px;
+   transform: translateY(-2px);
+
+   /* https://cssbud.com/css-generator/css-glow-generator/ */
+   -webkit-box-shadow: 0px 0px 130px 13px rgba(242, 184, 255, 1);
+   -moz-box-shadow: 0px 0px 130px 13px rgba(242, 184, 255, 1);
+   box-shadow: 0px 0px 130px 13px rgba(242, 184, 255, 1);
 }
 
 /* BUTTON HOVER ANIMATIONS */
 button {
-   transition: background-color 0.3s ease, transform 0.3s ease;
+   transition:
+      background-color 0.3s ease,
+      transform 0.3s ease;
 }
 
 button:hover {
@@ -471,7 +590,9 @@ button:hover {
    color: #f1eff4;
    font-size: 14px;
    cursor: pointer;
-   transition: background-color 0.3s ease, transform 0.3s ease;
+   transition:
+      background-color 0.3s ease,
+      transform 0.3s ease;
 }
 
 #musicButton:hover {
@@ -480,15 +601,11 @@ button:hover {
    transform: scale(1.05);
 }
 
-
-
-
 /* ------------------------------
    MOBILE RESPONSIVE DESIGN
 ------------------------------ */
 
 @media screen and (max-width: 600px) {
-
    /* Main page spacing */
    .main-content {
       padding: 15px;
@@ -563,7 +680,6 @@ button:hover {
    .how-it-works {
       padding: 15px;
    }
-
 }
 
 /* Mobile styling */
@@ -583,7 +699,6 @@ button:hover {
    }
 }
 
-
 /* DREAM-GO-ROUND REVEAL ANIMATION */
 @keyframes dreamReveal {
    from {
@@ -599,4 +714,158 @@ button:hover {
 
 #randomDreamDisplay.show-dream {
    animation: dreamReveal 0.7s ease;
+}
+
+@keyframes animateBg {
+   0%,
+   100% {
+      transform: scale(1);
+   }
+   50% {
+      transform: scale(1.2);
+   }
+}
+
+/* ------------------------------
+   SHOOTING STARS
+   animation by: https://codepen.io/delroyprithvi/pen/LYyJROR
+------------------------------ */
+#loadingPopup[hidden] {
+   display: none;
+}
+
+#loadingPopup {
+   position: fixed;
+   inset: 0;
+   z-index: 9999;
+   display: grid;
+   place-items: center;
+   overflow: hidden;
+   background: rgba(18, 12, 36, 0.88);
+}
+
+.success-message {
+   z-index: 1;
+   padding: 24px 32px;
+   border-radius: 16px;
+
+   color: #ffffff;
+   font-size: 1.5rem;
+   font-weight: bold;
+   text-align: center;
+}
+
+#loadingStars {
+   position: absolute;
+   inset: 0;
+   overflow: hidden;
+   pointer-events: none;
+}
+
+#loadingStars span {
+   position: absolute;
+   top: 50%;
+   left: 50%;
+   width: 4px;
+   height: 4px;
+   background: #fff;
+   border-radius: 50%;
+   box-shadow:
+      0 0 0 4px rgba(255, 255, 255, 0.1),
+      0 0 0 8px rgba(255, 255, 255, 0.1),
+      0 0 20px rgba(255, 255, 255, 0.1);
+   animation: animate 3s linear infinite;
+}
+#loadingStars span::before {
+   content: "";
+   position: absolute;
+   top: 50%;
+   transform: translateY(-50%);
+   width: 300px;
+   height: 1px;
+   background: linear-gradient(90deg, #fff, transparent);
+}
+@keyframes animate {
+   0% {
+      transform: rotate(315deg) translateX(0);
+      opacity: 1;
+   }
+   70% {
+      opacity: 1;
+   }
+   100% {
+      transform: rotate(315deg) translateX(-1000px);
+      opacity: 0;
+   }
+}
+
+#loadingStars span:nth-child(1) {
+   top: 0;
+   right: 0;
+   left: initial;
+   animation-delay: 0s;
+   animation-duration: 1s;
+}
+#loadingStars span:nth-child(2) {
+   top: 0;
+   right: 80px;
+   left: initial;
+   animation-delay: 0.2s;
+   animation-duration: 3s;
+}
+#loadingStars span:nth-child(3) {
+   top: 80;
+   right: 0px;
+   left: initial;
+   animation-delay: 0.4s;
+   animation-duration: 2s;
+}
+#loadingStars span:nth-child(4) {
+   top: 0;
+   right: 180px;
+   left: initial;
+   animation-delay: 0.6s;
+   animation-duration: 1.5s;
+}
+#loadingStars span:nth-child(5) {
+   top: 0;
+   right: 400px;
+   left: initial;
+   animation-delay: 0.8s;
+   animation-duration: 2.5s;
+}
+#loadingStars span:nth-child(6) {
+   top: 0;
+   right: 600px;
+   left: initial;
+   animation-delay: 1s;
+   animation-duration: 3s;
+}
+#loadingStars span:nth-child(7) {
+   top: 300px;
+   right: 0px;
+   left: initial;
+   animation-delay: 1.2s;
+   animation-duration: 1.75s;
+}
+#loadingStars span:nth-child(8) {
+   top: 0px;
+   right: 700px;
+   left: initial;
+   animation-delay: 1.4s;
+   animation-duration: 1.25s;
+}
+#loadingStars span:nth-child(9) {
+   top: 0px;
+   right: 1000px;
+   left: initial;
+   animation-delay: 0.75s;
+   animation-duration: 2.25s;
+}
+#loadingStars span:nth-child(9) {
+   top: 0px;
+   right: 450px;
+   left: initial;
+   animation-delay: 2.75s;
+   animation-duration: 2.75s;
 }
