@@ -1,11 +1,10 @@
 <!-- Background music -->
 <audio id="backgroundMusic" loop>
-   <source src="/stylesheets/music/BG-music.mp3" type="audio/mpeg">
+   <source src="/stylesheets/music/BG-music.mp3" type="audio/mpeg" />
 </audio>
 
 <!-- Music control button -->
 <button id="musicButton" type="button">♫ Play Music</button>
-
 
 {{! TUTORIAL OVERLAY }}
 
@@ -32,8 +31,9 @@
 
             <p>
                <span>♫</span>
-               Background Music: Enjoy the experience with optional background music. Use the music
-               button in the top-right corner to play or pause it whenever you like.
+               Background Music: Enjoy the experience with optional background music. Use
+               the music button in the top-right corner to play or pause it whenever you
+               like.
             </p>
          </div>
 
@@ -63,12 +63,21 @@
 
             <label>
                ✦ Title:
-               <input name="title" type="text" placeholder="Give your dream a title..." required />
+               <input
+                  name="title"
+                  type="text"
+                  placeholder="Give your dream a title..."
+                  required
+               />
             </label>
 
             <label>
                ✦ Description:
-               <textarea name="description" placeholder="Describe your dream..." required></textarea>
+               <textarea
+                  name="description"
+                  placeholder="Describe your dream..."
+                  required
+               ></textarea>
             </label>
 
             <label>
@@ -99,7 +108,24 @@
             </label>
 
             <button type="submit">Submit Dream</button>
+            <div id="loadingPopup" class="success-overlay" hidden>
+               <div class="success-message" role="status" aria-live="polite">
+                  Your dream saved!
+               </div>
+               <div id="loadingStars" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+               </div>
 
+            </div>
          </form>
       </div>
    </div>
@@ -156,25 +182,55 @@
 
          {{#each entries}}
 
-         <div class="dream-entry" data-mood="{{mood}}" data-category="{{category}}">
+            <div
+               class="dream-entry"
+               data-mood="{{mood}}"
+               data-category="{{category}}"
+               role="button"
+               tabindex="0"
+               aria-haspopup="dialog"
+            >
 
-            <h2>{{title}}</h2>
+               <h2>{{title}}</h2>
 
-            <p>{{description}}</p>
-            <div class="filter-container">
+               <p class="dream-description">{{description}}</p>
 
-               <p>Mood: {{mood}}</p>
+               <div class="filter-container">
 
-               <p>Category: {{category}}</p>
+                  <p>Mood: {{mood}}</p>
+
+                  <p>Category: {{category}}</p>
+               </div>
             </div>
-         </div>
 
          {{else}}
 
-         <p id="emptyMessage">No dreams have been shared yet.</p>
+            <p id="emptyMessage">No dreams have been shared yet.</p>
 
          {{/each}}
       </div>
+
+      {{! opening individual entries to full screen }}
+      <dialog
+         id="dreamDetailDialog"
+         class="dream-detail-dialog"
+         aria-labelledby="dreamDetailTitle"
+      >
+         <div class="dream-detail-content">
+            <button
+               id="closeDreamDetail"
+               class="dream-detail-close"
+               type="button"
+               aria-label="Close dream details"
+            >×</button>
+            <h2 id="dreamDetailTitle"></h2>
+            <p id="dreamDetailDescription"></p>
+            <div class="dream-detail-meta">
+               <p>Mood: <span id="dreamDetailMood"></span></p>
+               <p>Category: <span id="dreamDetailCategory"></span></p>
+            </div>
+         </div>
+      </dialog>
 
    </div>
 
