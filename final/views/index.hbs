@@ -1,12 +1,19 @@
-<!-- Background music -->
+{{!-- Background music --}}
+
+{{!-- The audio element stores the background music file.--}}
+{{!-- The loop attribute makes the music repeat when it finishes. --}}
+{{!-- JavaScript controls when the music plays or pauses. --}}
 <audio id="backgroundMusic" loop>
    <source src="/stylesheets/music/BG-music.mp3" type="audio/mpeg" />
 </audio>
 
-<!-- Music control button -->
+{{!-- Music control button --}}
 <button id="musicButton" type="button">♫ Play Music</button>
 
 {{! TUTORIAL OVERLAY }}
+{{!--This is the welcome screen that introduces users to Dream Diary
+and explains how to use the website. --}}
+{{!-- JavaScript hides this overlay when the user clicks Explore. --}}
 
 <div class="tutorial-overlay" id="tutorialOverlay">
 
@@ -18,6 +25,7 @@
          A collection of dreams, memories and imagination shared anonymously.
       </p>
 
+      {{!-- Explain the three main steps of using the website and let users know that background music is optional. --}}
       <div class="how-it-works">
 
          <h2>How It Works</h2>
@@ -39,6 +47,7 @@
 
       </div>
 
+      {{!-- The Explore button allows users to close the tutorial and access the main Dream Diary page. --}}
       <button id="exploreButton" type="button">
          Explore the Archive
       </button>
@@ -48,47 +57,54 @@
 </div>
 
 {{! MAIN DREAM DIARY CONTENT}}
+
 {{! NAV BAR }}
 <div class="nav-container">
    <nav aria-label="Main navigation">
       <ul>
+         {{!-- These links allow users to move between different sections of the page without opening a new page. --}}
+         {{!-- The href values connect to the IDs of each section. --}}
          <li><a href="#introContainer">Submission</a></li>
          <li><a href="#randomDream">Randomizer</a></li>
          <li><a href="#dreamEntries">Entries</a></li>
       </ul>
    </nav>
 </div>
+
+{{!-- DREAM SUBMISSION SECTION --}}
+
 <div class="main-content" id="introContainer">
    <div class="interactive-container">
+      {{!-- The title is passed from the server using Handlebars. --}}
       <h1>{{title}}</h1>
+
       <div class="intro-container">
          <div class="intro-text-container">
             <h2>What did you dream about?</h2>
          </div>
+
          <div class="form-container">
 
             <!-- DREAM SUBMISSION FORM -->
+            {{!-- Users enter their dream information here. JavaScript collects the form data and sends it to the API
+            using a POST request. --}}
+            {{!-- The required attributes prevent users from submitting empty fields. --}}
             <form id="dreamForm">
 
+               {{!-- Dream title --}}
                <label>
                   ✦ Title:
-                  <input
-                     name="title"
-                     type="text"
-                     placeholder="Give your dream a title..."
-                     required
-                  />
+                  <input name="title" type="text" placeholder="Give your dream a title..." required />
                </label>
 
+               {{!-- Dream description --}}
                <label>
                   ✦ Description:
-                  <textarea
-                     name="description"
-                     placeholder="Describe your dream..."
-                     required
-                  ></textarea>
+                  <textarea name="description" placeholder="Describe your dream..." required></textarea>
                </label>
 
+               {{!-- Users select the mood that best describes their dream. The name attribute allows JavaScript to
+               collect this value. --}}
                <label>
                   ✦ Mood:
                   <select name="mood" required>
@@ -104,6 +120,7 @@
                   </select>
                </label>
 
+               {{!-- Users select a category that best describes their dream --}}
                <label>
                   ✦ Category:
                   <select name="category" required>
@@ -117,10 +134,18 @@
                </label>
 
                <button type="submit">Submit Dream</button>
+
+               {{!-- SUCCESS POPUP --}}
+
+               {{!-- This popup is hidden by default. JavaScript makes it visible after a dream is submitted and
+               automatically hides it after 1.8 seconds. --}}
                <div id="loadingPopup" class="success-overlay" hidden>
+
                   <div class="success-message" role="status" aria-live="polite">
                      Your dream saved!
                   </div>
+
+                  {{!-- The stars are decorative elements used to enhance user experience. --}}
                   <div id="loadingStars" aria-hidden="true">
                      <span></span>
                      <span></span>
@@ -139,7 +164,8 @@
          </div>
       </div>
 
-      <!-- SUCCESS OR ERROR MESSAGE -->
+      {{!-- This paragraph is used by JavaScript to display an error if something goes wrong when submitting a dream.
+      --}}
       <p id="formMessage"></p>
 
       <!--  DREAM RANDOMIZER -->
@@ -153,15 +179,26 @@
             Discover a Random Dream
          </button>
 
+         {{!-- JavaScript adds the selected dream information here. --}}
+         {{!-- The hidden attribute keeps the display invisible until a random dream is selected. --}}
          <div id="randomDreamDisplay" hidden></div>
 
       </div>
    </div>
 
-   <!-- DREAM ARCHIVE -->
+
+   {{!-- DREAM ARCHIVE --}}
+   {{!-- This section displays all the dreams stored in the database. The server sends the entries to this page using
+   Handlebars. --}}
    <div class="dream-archive-container" id="dreamEntries">
       <div class="dream-title-container">
+
          <h1>Dream Archive</h1>
+
+         {{!-- ARCHIVE FILTERS --}}
+         {{!-- These dropdown menus allow users to filter dreams
+         by mood or category. JavaScript compares the selected
+         values with each dream's data attributes. --}}
 
          <div class="archive-filters">
             <select id="moodFilter">
@@ -185,60 +222,74 @@
                <option value="Everyday Life">Everyday Life</option>
             </select>
 
+            {{!-- Reset button clears both selected filters. --}}
             <button id="resetFilters" type="button">Reset</button>
          </div>
       </div>
+
+      {{!-- DREAM ENTRIES --}}
+      {{!-- Handlebars uses #each to go through the entries sent from the server and create an HTML element for each
+      dream. --}}
+      {{!-- The values inside {{ }} are replaced with the information from each entry in the database. --}}
 
       <div id="dreamArchive">
 
          {{#each entries}}
 
-            <div
-               class="dream-entry"
-               data-mood="{{mood}}"
-               data-category="{{category}}"
-               role="button"
-               tabindex="0"
-               aria-haspopup="dialog"
-            >
+         {{!-- Each dream gets its own container. --}}
+         {{!-- The data attributes store its mood and category so JavaScript can use them when filtering. --}}
+         {{!-- role and tabindex make the entry accessible by keyboard as well as by mouse. --}}
+         {{!-- aria-haspopup indicates that selecting the entry opens a dialog. --}}
+         <div class="dream-entry" data-mood="{{mood}}" data-category="{{category}}" role="button" tabindex="0"
+            aria-haspopup="dialog">
 
-               <h2>{{title}}</h2>
+            {{!-- Display the dream title. --}}
+            <h2>{{title}}</h2>
 
-               <div class="filter-container">
-
-                  <p>Mood: {{mood}}</p>
-
-                  <p>Category: {{category}}</p>
-               </div>
-               <p class="dream-description">{{description}}</p>
-
+            {{!-- Display the mood and category together inside a container for styling. --}}
+            <div class="filter-container">
+               <p>Mood: {{mood}}</p>
+               <p>Category: {{category}}</p>
             </div>
+
+            {{!-- Display the dream description.
+            The class allows JavaScript to find the description
+            when opening the dream details or randomizer. --}}
+            <p class="dream-description">{{description}}</p>
+
+         </div>
 
          {{else}}
 
-            <p id="emptyMessage">No dreams have been shared yet.</p>
+         {{!-- If the database does not contain any dream entries,
+         Handlebars displays this message instead of the loop. --}}
+         <p id="emptyMessage">No dreams have been shared yet.</p>
 
          {{/each}}
       </div>
 
-      {{! opening individual entries to full screen }}
-      <dialog
-         id="dreamDetailDialog"
-         class="dream-detail-dialog"
-         aria-labelledby="dreamDetailTitle"
-      >
+      {{!-- DREAM DETAILS DIALOG --}}
+      {{!-- This dialog displays all of the information of an individual dream in full screen.
+      JavaScript fills in the title, description, mood and category
+      when a user selects an entry from the archive. --}}
+      <dialog id="dreamDetailDialog" class="dream-detail-dialog" aria-labelledby="dreamDetailTitle">
+
          <div class="dream-detail-content">
-            <button
-               id="closeDreamDetail"
-               class="dream-detail-close"
-               type="button"
-               aria-label="Close dream details"
-            >×</button>
+
+            {{!-- Button used to close the dialog. --}}
+            <button id="closeDreamDetail" class="dream-detail-close" type="button"
+               aria-label="Close dream details">×</button>
+
+            {{!-- JavaScript inserts the selected dream's information
+            into these elements before opening the dialog. --}}
             <h2 id="dreamDetailTitle"></h2>
+
+
             <div class="dream-detail-meta">
                <p>Mood: <span id="dreamDetailMood"></span></p>
                <p>Category: <span id="dreamDetailCategory"></span></p>
             </div>
+
             <p id="dreamDetailDescription"></p>
          </div>
       </dialog>
@@ -247,4 +298,5 @@
 
 </div>
 
+{{!-- Load the JavaScript file --}}
 <script src="/stylesheets/javascript/dreamDiary.js"></script>

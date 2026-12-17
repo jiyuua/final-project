@@ -2,17 +2,22 @@
    GENERAL PAGE STYLING
 ------------------------------ */
 
+/* Makes movement to page sections smooth when clicking navigation links. */
 html {
    scroll-behavior: smooth;
 }
 
+
+/* Applies these settings to the whole page. */
 html,
 body {
-   overflow-x: clip;
+   overflow-x: hidden;
    width: 100%;
    font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Makes width and height calculations include padding and borders.
+   This helps prevent elements from becoming wider than expected. */
 * {
    box-sizing: border-box;
 }
@@ -35,7 +40,9 @@ h1 {
    font-size: 50px;
 }
 
-h2 h3 {
+/* The comma applies the same styling to both heading levels. */
+h2,
+h3 {
    font-family: Georgia, "Times New Roman", serif;
    font-weight: normal;
 }
@@ -46,6 +53,7 @@ h2 h3 {
 
 a {
    color: #8d78b5;
+   /* Removes the default underline. */
    text-decoration: none;
 }
 
@@ -62,23 +70,29 @@ button {
    TUTORIAL OVERLAY
 ------------------------------ */
 
+/* Covers the entire screen when the tutorial is displayed. */
 .tutorial-overlay {
+   /* Keeps the tutorial in place even when scrolling. */
    position: fixed;
    top: 0;
    left: 0;
    width: 100%;
+   /*  Makes the overlay as tall as the screen. */
    height: 100vh;
+   /* Places it above the main page content. */
    z-index: 1000;
 
-   /* Background image */
+   /* Adds a dark transparent layer over the background image so the tutorial text is easier to read. */
    background-image:
       linear-gradient(rgba(35, 25, 55, 0.25), rgba(35, 25, 55, 0.4)),
       url("/stylesheets/images/dream-background.png");
 
+   /* Makes the image cover the whole overlay. */
    background-size: cover;
    background-position: center;
    background-repeat: no-repeat;
 
+   /* Uses Flexbox to center the tutorial content horizontally and vertically on the screen. */
    display: flex;
    justify-content: center;
    align-items: center;
@@ -91,6 +105,8 @@ button {
    TUTORIAL CONTENT
 ------------------------------ */
 
+
+/* Styles the box containing the tutorial text and instructions. */
 .tutorial-content {
    max-width: 700px;
    padding: 40px;
@@ -118,6 +134,7 @@ button {
    HOW IT WORKS BOX
 ------------------------------ */
 
+/* Creates a separate visual box around the tutorial steps. */
 .how-it-works {
    margin-top: 30px;
    padding: 30px;
@@ -145,7 +162,7 @@ button {
 }
 
 /* ------------------------------
-   EXPLORE BUTTON
+   EXPLORE AND SUBMIT BUTTON
 ------------------------------ */
 
 #exploreButton,
@@ -160,12 +177,14 @@ button {
 }
 
 /* ------------------------------
-   EXPLORE BUTTON HOVER
+   EXPLORE AND SUBMIT BUTTON HOVER
 ------------------------------ */
 
+/* Changes the button's appearance when the mouse moves over it. */
 #exploreButton:hover,
 #dreamForm button:hover {
    background-color: #d2b3f5;
+   /* Slightly enlarges the button. */
    transform: scale(1.05);
    transition: 0.3s ease;
 }
@@ -174,6 +193,7 @@ button {
    TUTORIAL FADE OUT
 ------------------------------ */
 
+/*  Opacity makes the tutorial fade, while pointer-events prevents the invisible overlay from blocking clicks on the page. */
 .tutorial-overlay.hidden {
    opacity: 0;
    pointer-events: none;
@@ -182,9 +202,12 @@ button {
 /* ------------------------------
    NAVIGATION
 ------------------------------ */
+
+/* Keeps the navigation bar at the top while the user scrolls. */
 .nav-container {
    position: sticky;
    top: 0;
+   /* Keeps the navigation above the page content. */
    z-index: 100;
    padding: 10px 24px;
    background: linear-gradient(110deg, #2d2152, #47387a);
@@ -192,22 +215,27 @@ button {
    box-shadow: 0 4px 12px rgba(35, 25, 55, 0.2);
 }
 
+/* Limits the navigation's width and centers it. */
 .nav-container nav {
    max-width: 1200px;
    margin: 0 auto;
 }
 
+/* Uses Flexbox to arrange the navigation links in a row. */
 .nav-container ul {
    display: flex;
    justify-content: center;
    align-items: center;
+   /* Allows links to move onto another line if needed. */
    flex-wrap: wrap;
    gap: 8px;
    margin: 0;
    padding: 0;
+   /* Removes the default bullet points. */
    list-style: none;
 }
 
+/* Styles each navigation link. */
 .nav-container a {
    display: block;
    padding: 10px 18px;
@@ -220,6 +248,7 @@ button {
       color 0.2s ease;
 }
 
+/* Applies the hover style and a visible keyboard-focus style. */
 .nav-container a:hover,
 .nav-container a:focus-visible {
    background-color: #d2b3f5;
@@ -227,6 +256,8 @@ button {
    outline: none;
 }
 
+/* Adds extra space above sections when someone clicks a navigation link.
+   This helps prevent the sticky navigation bar from covering the heading. */
 #introContainer,
 #randomDream,
 #dreamEntries {
@@ -236,20 +267,31 @@ button {
 /* ------------------------------
    MAIN
 ------------------------------ */
+
+/* Adds spacing around the main content of the page. */
 .main-content {
    max-width: 100%;
    padding: 40px;
 }
 
+
+/* Changes the main page heading to white so it stands out
+   against the background image. */
 .main-content h1 {
    color: white;
 }
 
+/* Styles the section containing the introduction, form
+   and Dream-Go-Round feature. */
 .interactive-container {
    width: calc(100% + 80px);
    min-height: 100vh;
+   /* Extends the background beyond the main padding. */
    margin: -40px -40px 0;
    padding: 20px;
+
+   /* Adds a dark transparent layer over the background image
+      to help the content stand out. */
    background-image:
       linear-gradient(rgba(35, 25, 55, 0.25), rgba(35, 25, 55, 0.4)),
       url("/stylesheets/images/dream-background.png");
@@ -260,33 +302,42 @@ button {
 }
 
 /* ------------------------------
-   FORM
+   DREAM SUBMISSION FORM
 ------------------------------ */
+
+/* Creates the main container for the introduction and form.
+   Flexbox places the two sections next to each other. */
 .intro-container {
    background-color: #f1dcf0cc;
    margin: 5%;
    border-radius: 15px;
 
    display: flex;
+   /* Places the introduction and form in a row. */
    flex-direction: row;
+   /* Distributes space between them. */
    justify-content: space-evenly;
 }
 
+/* Styles the text section next to the form. */
 .intro-text-container {
    flex-direction: column;
    align-content: center;
 }
 
+/* Makes the introduction heading bold. */
 .intro-text-container h2 {
    font-weight: bold;
 }
 
 .form-container {
    width: 100%;
+   /* Prevents the form from becoming too wide. */
    max-width: 700px;
    margin: 0 auto;
 }
 
+/* Arranges the form fields vertically using Flexbox. */
 #dreamForm {
    display: flex;
    flex-direction: column;
@@ -297,6 +348,7 @@ button {
    box-sizing: border-box;
 }
 
+/* Arranges each label and its input field vertically. */
 #dreamForm label {
    display: flex;
    flex-direction: column;
@@ -306,6 +358,7 @@ button {
    font-weight: bold;
 }
 
+/* Gives the text fields, dropdowns and description box a consistent appearance. */
 #dreamForm input,
 #dreamForm textarea,
 #dreamForm select {
@@ -318,6 +371,8 @@ button {
    font-size: 15px;
 }
 
+
+/* Adds a purple outline effect when someone clicks into or uses a form field. */
 #dreamForm input,
 #dreamForm textarea,
 #dreamForm select {
@@ -326,6 +381,7 @@ button {
    box-shadow: 0 0 0 3px rgba(71, 56, 122, 0.2);
 }
 
+/* Controls the height of the description box. Users can make it taller, but cannot resize it horizontally. */
 #dreamForm textarea {
    min-height: 120px;
    resize: vertical;
@@ -335,6 +391,7 @@ button {
    RANDOM DREAM OF THE DAY
 ------------------------------ */
 
+/* Styles the main container for the random dream feature. */
 .random-dream-container {
    width: 90%;
    margin: 20px auto;
@@ -345,11 +402,13 @@ button {
    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
 
+/* Styles the Dream-Go-Round heading. */
 .random-dream-container h2 {
    color: #47387a;
    font-weight: bold;
 }
 
+/* Styles the description underneath the heading. */
 .random-dream-container p {
    color: #30283d;
    line-height: 1.6;
@@ -366,6 +425,7 @@ button {
    font-size: 15px;
 }
 
+/* Changes the button's appearance when the user hovers over it. */
 #randomDreamButton:hover {
    background-color: #d2b3f5;
    transform: scale(1.05);
@@ -373,6 +433,7 @@ button {
 }
 
 /* Selected random dream */
+/* Styles the area where the selected dream appears. */
 #randomDreamDisplay {
    margin-top: 20px;
    padding: 20px;
@@ -381,19 +442,25 @@ button {
    text-align: left;
 }
 
+/* Styles the title of the selected dream. */
 #randomDreamDisplay h3 {
    color: #47387a;
    font-size: 24px;
    font-weight: bold;
 }
 
+/* Adds spacing underneath paragraphs in the selected dream. */
 #randomDreamDisplay p {
    margin-bottom: 10px;
 }
 
 /* ------------------------------
-   DREAM ENTRIES  
+   DREAM ENTRIES / ARCHIVE
 ------------------------------ */
+
+
+/* Creates a three-column grid for the dream cards.
+   Each card takes up an equal amount of available space. */
 #dreamArchive {
    margin: 1%;
 
@@ -402,11 +469,14 @@ button {
    gap: 20px;
 }
 
+/* Styles the entire Dream Archive section. */
 .dream-archive-container {
    width: calc(100% + 80px);
    min-height: 100vh;
    margin: -40px -40px 0;
    background: #2d2152;
+   /* Creates the purple gradient background.
+      Each percentage controls where a color appears in the gradient. */
    background: linear-gradient(180deg,
          rgba(45, 33, 82, 1) 0%,
          rgba(99, 81, 136, 1) 23%,
@@ -416,6 +486,8 @@ button {
    display: block;
 }
 
+/* Gives the introduction container and dream archive
+   a consistent width and centers them on the page. */
 .intro-container,
 #dreamArchive {
    width: 90%;
@@ -424,11 +496,18 @@ button {
    box-sizing: border-box;
 }
 
+/* ------------------------------
+   INDIVIDUAL DREAM CARDS
+------------------------------ */
+
 .dream-entry {
    display: flex;
+   /* Stacks the title, labels and description. */
    flex-direction: column;
    box-sizing: border-box;
+   /* Gives every card the same height. */
    height: 300px;
+   /* Prevents content from spilling outside the card. */
    overflow: hidden;
    background-color: #f1dcf0;
    padding: 20px;
@@ -437,36 +516,51 @@ button {
    min-width: 0;
 }
 
+/* Hides a dream card when the JavaScript filters mark it as hidden. */
 .dream-entry[hidden] {
    display: none;
 }
 
+/* Shows a pointer cursor to indicate that the dream card is clickable. */
 .dream-entry {
    cursor: pointer;
 }
 
+/* Adds an outline when someone navigates to a dream card
+   using their keyboard. */
 .dream-entry:focus-visible {
    outline: 3px solid #47387a;
    outline-offset: 3px;
 }
 
+/* Styles the title inside each dream card. */
 .dream-entry h2 {
    margin-top: 0;
    font-weight: bold;
 }
 
+/* Adds space below paragraphs inside each card. */
 .dream-entry p {
    margin-bottom: 8px;
 }
 
+/* Styles the dream description inside each card. */
 .dream-description {
    padding: 1%;
    flex: 1;
    min-height: 0;
+   /* Adds a vertical scrollbar if the description is long. */
    overflow-y: auto;
+   /* Prevents long words from stretching the card. */
    overflow-wrap: anywhere;
 }
 
+/* ------------------------------
+   MOOD AND CATEGORY LABELS
+------------------------------ */
+
+/* Arranges the mood and category labels next to each other.
+   Flex-wrap allows them to move onto another line if needed. */
 .filter-container {
    display: flex;
    flex-wrap: wrap;
@@ -475,6 +569,7 @@ button {
    margin-top: auto;
 }
 
+/* Styles the individual mood and category labels. */
 .filter-container p {
    background-color: #805aba;
    color: white;
@@ -484,8 +579,13 @@ button {
    font-size: 14px;
 }
 
+/* ------------------------------
+   DREAM DETAILS DIALOG
+------------------------------ */
+
 .dream-detail-dialog {
    position: fixed;
+   /* Positions the dialog against all four screen edges. */
    inset: 0;
    width: 100vw;
    height: 100vh;
@@ -494,16 +594,19 @@ button {
    margin: 0;
    padding: clamp(24px, 6vw, 72px);
    box-sizing: border-box;
+   /* Allows scrolling if the content is too long. */
    overflow-y: auto;
    border: 0;
    background: #171126;
    color: #f1eff4;
 }
 
+/* Darkens the background behind the open dialog. */
 .dream-detail-dialog::backdrop {
    background: rgba(0, 0, 0, 0.75);
 }
 
+/* Centers the dream information inside the dialog. */
 .dream-detail-content {
    position: relative;
    display: flex;
@@ -515,6 +618,7 @@ button {
    margin: 0 auto;
 }
 
+/* Styles the selected dream's title. */
 #dreamDetailTitle {
    margin: 0 56px 24px 0;
    color: #d2b3f5;
@@ -522,6 +626,7 @@ button {
    overflow-wrap: anywhere;
 }
 
+/* Styles the full dream description inside the dialog. */
 #dreamDetailDescription {
    margin: 0 0 32px;
    padding: 1%;
@@ -534,15 +639,22 @@ button {
    overflow-wrap: anywhere;
 }
 
-/* custom scroll bar */
+/* ------------------------------
+   CUSTOM SCROLLBARS
+------------------------------ */
+
+
+/* Sets the width of the scrollbar inside dream card descriptions. */
 .dream-description::-webkit-scrollbar {
    width: 10px;
 }
 
+/* Makes the scrollbar wider in the full-screen dialog. */
 #dreamDetailDescription::-webkit-scrollbar {
    width: 20px;
 }
 
+/* Styles the track (the area behind the moving scrollbar). */
 .dream-description::-webkit-scrollbar-track,
 #dreamDetailDescription::-webkit-scrollbar-track {
    border-radius: 8px;
@@ -550,11 +662,16 @@ button {
    border: 1px solid #cacaca;
 }
 
+/* Styles the thumb (the part users drag to scroll). */
 .dream-description::-webkit-scrollbar-thumb,
 #dreamDetailDescription::-webkit-scrollbar-thumb {
    border-radius: 8px;
    background-color: #805aba;
 }
+
+/* ------------------------------
+   DREAM DETAILS MOOD AND CATEGORY
+------------------------------ */
 
 .dream-detail-meta {
    display: flex;
@@ -562,6 +679,7 @@ button {
    gap: 12px;
 }
 
+/* Styles the mood and category labels inside the dialog. */
 .dream-detail-meta p {
    margin: 0;
    padding: 8px 14px;
@@ -569,6 +687,11 @@ button {
    background: #805aba;
 }
 
+/* ------------------------------
+   CLOSE DIALOG BUTTON
+------------------------------ */
+
+/* Positions the close button in the top-right corner of the dialog. */
 .dream-detail-close {
    position: absolute;
    top: 0;
@@ -583,6 +706,11 @@ button {
    cursor: pointer;
 }
 
+/* ------------------------------
+   ARCHIVE FILTERS
+------------------------------ */
+
+/* Arranges the mood dropdown, category dropdown and reset button. */
 .archive-filters {
    display: flex;
    gap: 15px;
@@ -592,6 +720,7 @@ button {
    flex-wrap: wrap;
 }
 
+/* Styles the button that resets the archive filters. */
 #resetFilters {
    padding: 14px 28px;
    border: none;
@@ -601,12 +730,14 @@ button {
    font-size: 15px;
 }
 
+/* Changes the Reset button when someone hovers over it. */
 #resetFilters:hover {
    background-color: #d2b3f5;
    transform: scale(1.05);
    transition: 0.3s ease;
 }
 
+/* Gives both dropdown filters the same appearance. */
 #moodFilter,
 #categoryFilter {
    min-width: 180px;
@@ -619,6 +750,8 @@ button {
    cursor: pointer;
 }
 
+
+/* Adds a purple focus effect when someone interacts with a dropdown. */
 #moodFilter:focus,
 #categoryFilter:focus {
    outline: none;
@@ -626,6 +759,7 @@ button {
    box-shadow: 0 0 0 3px rgba(71, 56, 122, 0.2);
 }
 
+/* Places the Dream Archive heading and filter controls in a row. */
 .dream-title-container {
    display: flex;
    flex-direction: row;
@@ -633,13 +767,18 @@ button {
    padding: 2%;
 }
 
-/* DREAM CARD HOVER ANIMATION */
+/* ------------------------------
+   DREAM CARD HOVER ANIMATION
+------------------------------ */
+
+/* Makes changes to the card's position and shadow happen smoothly. */
 .dream-entry {
    transition:
       transform 0.3s ease,
       box-shadow 0.3s ease;
 }
 
+/* Adds a small lift and glowing shadow when someone hovers over a dream. */
 .dream-entry:hover {
    transform: translateY(-2px);
 
@@ -649,24 +788,34 @@ button {
    box-shadow: 0px 0px 130px 13px rgba(242, 184, 255, 1);
 }
 
-/* BUTTON HOVER ANIMATIONS */
+/* ------------------------------
+   BUTTON HOVER ANIMATIONS
+------------------------------ */
+
+/* Makes button color and size changes happen smoothly. */
 button {
    transition:
       background-color 0.3s ease,
       transform 0.3s ease;
 }
 
+/* Gives buttons a consistent hover effect across the page. */
 button:hover {
    background-color: #d2b3f5;
    color: #30283d;
    transform: scale(1.05);
 }
 
-/* BACKGROUND MUSIC BUTTON */
+/* ------------------------------
+   BACKGROUND MUSIC BUTTON
+------------------------------ */
+
+/* Keeps the music button fixed in the top-right corner of the screen. */
 #musicButton {
    position: fixed;
    top: 15px;
    right: 20px;
+   /* Keeps the button above the navigation and tutorial. */
    z-index: 1100;
    padding: 10px 18px;
    border: none;
@@ -680,6 +829,7 @@ button:hover {
       transform 0.3s ease;
 }
 
+/* Changes the music button's appearance when someone hovers over it. */
 #musicButton:hover {
    background-color: #d2b3f5;
    color: #30283d;
@@ -707,6 +857,7 @@ button:hover {
       margin: -15px -15px 0;
    }
 
+   /* Navigation */
    .nav-container {
       padding: 8px 10px;
    }
@@ -720,6 +871,7 @@ button:hover {
       font-size: 0.95rem;
    }
 
+   /* Music button */
    /* Move music button below navbar on mobile */
    #musicButton {
       top: 65px;
@@ -730,6 +882,7 @@ button:hover {
 
    /* Intro and form */
    .intro-container {
+      /* Stacks the introduction and form. */
       flex-direction: column;
       width: 100%;
       margin: 20px auto;
@@ -776,6 +929,23 @@ button:hover {
       max-width: 300px;
    }
 
+   /* Random Dream feature */
+
+   .random-dream-container {
+      width: 100%;
+      padding: 15px;
+   }
+
+   #randomDreamButton {
+      width: 100%;
+      max-width: 300px;
+   }
+
+   #randomDreamDisplay {
+      padding: 15px;
+   }
+
+
    /* Tutorial screen */
    .tutorial-content {
       width: 90%;
@@ -799,36 +969,27 @@ button:hover {
    }
 }
 
-/* Mobile styling */
-@media screen and (max-width: 600px) {
-   .random-dream-container {
-      width: 100%;
-      padding: 15px;
-   }
+/* ------------------------------
+   DREAM-GO-ROUND REVEAL ANIMATION
+------------------------------ */
 
-   #randomDreamButton {
-      width: 100%;
-      max-width: 300px;
-   }
-
-   #randomDreamDisplay {
-      padding: 15px;
-   }
-}
-
-/* DREAM-GO-ROUND REVEAL ANIMATION */
 @keyframes dreamReveal {
+
+   /* Starting appearance: slightly lower and invisible. */
    from {
       opacity: 0;
       transform: translateY(15px);
    }
 
+   /* Ending appearance: fully visible in its normal position. */
    to {
       opacity: 1;
       transform: translateY(0);
    }
 }
 
+/* Runs the reveal animation when JavaScript adds show-dream
+   to the random dream display. */
 #randomDreamDisplay.show-dream {
    animation: dreamReveal 0.7s ease;
 }

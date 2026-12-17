@@ -9,9 +9,9 @@ const entrySchema = new mongoose.Schema({
     category: String
 });
 
-// Create the Entry model
+// Create a model using the schema so we can work with dream entries in MongoDB
 const Entry = mongoose.model('Entry', entrySchema);
 
-// Make the model available to other files
+// Export the Entry model so it can be used in other files
 module.exports = Entry;
 
