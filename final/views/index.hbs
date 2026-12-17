@@ -48,104 +48,104 @@
 </div>
 
 {{! MAIN DREAM DIARY CONTENT}}
-
 <div class="main-content">
+   <div class="interactive-container">
+      <h1>{{title}}</h1>
+      <div class="intro-container">
+         <div class="intro-text-container">
+            <h2>What did you dream about?</h2>
+         </div>
+         <div class="form-container">
 
-   <h1>{{title}}</h1>
-   <div class="intro-container">
-      <div class="intro-text-container">
-         <h2>What did you dream about?</h2>
-      </div>
-      <div class="form-container">
+            <!-- DREAM SUBMISSION FORM -->
+            <form id="dreamForm">
 
-         <!-- DREAM SUBMISSION FORM -->
-         <form id="dreamForm">
+               <label>
+                  ✦ Title:
+                  <input
+                     name="title"
+                     type="text"
+                     placeholder="Give your dream a title..."
+                     required
+                  />
+               </label>
 
-            <label>
-               ✦ Title:
-               <input
-                  name="title"
-                  type="text"
-                  placeholder="Give your dream a title..."
-                  required
-               />
-            </label>
+               <label>
+                  ✦ Description:
+                  <textarea
+                     name="description"
+                     placeholder="Describe your dream..."
+                     required
+                  ></textarea>
+               </label>
 
-            <label>
-               ✦ Description:
-               <textarea
-                  name="description"
-                  placeholder="Describe your dream..."
-                  required
-               ></textarea>
-            </label>
+               <label>
+                  ✦ Mood:
+                  <select name="mood" required>
+                     <option value="">Select a mood</option>
+                     <option value="Happy">Happy</option>
+                     <option value="Peaceful">Peaceful</option>
+                     <option value="Scared">Scared</option>
+                     <option value="Confused">Confused</option>
+                     <option value="Excited">Excited</option>
+                     <option value="Sad">Sad</option>
+                     <option value="Mad">Mad</option>
+                     <option value="Anxious">Anxious</option>
+                  </select>
+               </label>
 
-            <label>
-               ✦ Mood:
-               <select name="mood" required>
-                  <option value="">Select a mood</option>
-                  <option value="Happy">Happy</option>
-                  <option value="Peaceful">Peaceful</option>
-                  <option value="Scared">Scared</option>
-                  <option value="Confused">Confused</option>
-                  <option value="Excited">Excited</option>
-                  <option value="Sad">Sad</option>
-                  <option value="Mad">Mad</option>
-                  <option value="Anxious">Anxious</option>
-               </select>
-            </label>
+               <label>
+                  ✦ Category:
+                  <select name="category" required>
+                     <option value="">Select a category</option>
+                     <option value="Adventure">Adventure</option>
+                     <option value="Nightmare">Nightmare</option>
+                     <option value="Flying">Flying</option>
+                     <option value="Surreal">Surreal</option>
+                     <option value="Everyday Life">Everyday Life</option>
+                  </select>
+               </label>
 
-            <label>
-               ✦ Category:
-               <select name="category" required>
-                  <option value="">Select a category</option>
-                  <option value="Adventure">Adventure</option>
-                  <option value="Nightmare">Nightmare</option>
-                  <option value="Flying">Flying</option>
-                  <option value="Surreal">Surreal</option>
-                  <option value="Everyday Life">Everyday Life</option>
-               </select>
-            </label>
+               <button type="submit">Submit Dream</button>
+               <div id="loadingPopup" class="success-overlay" hidden>
+                  <div class="success-message" role="status" aria-live="polite">
+                     Your dream saved!
+                  </div>
+                  <div id="loadingStars" aria-hidden="true">
+                     <span></span>
+                     <span></span>
+                     <span></span>
+                     <span></span>
+                     <span></span>
+                     <span></span>
+                     <span></span>
+                     <span></span>
+                     <span></span>
+                     <span></span>
+                  </div>
 
-            <button type="submit">Submit Dream</button>
-            <div id="loadingPopup" class="success-overlay" hidden>
-               <div class="success-message" role="status" aria-live="polite">
-                  Your dream saved!
                </div>
-               <div id="loadingStars" aria-hidden="true">
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                  <span></span>
-               </div>
-
-            </div>
-         </form>
+            </form>
+         </div>
       </div>
-   </div>
 
-   <!-- SUCCESS OR ERROR MESSAGE -->
-   <p id="formMessage"></p>
+      <!-- SUCCESS OR ERROR MESSAGE -->
+      <p id="formMessage"></p>
 
-   <!--  DREAM RANDOMIZER -->
-   <div class="random-dream-container">
+      <!--  DREAM RANDOMIZER -->
+      <div class="random-dream-container">
 
-      <h2>✦ The Dream-Go-Round ✦</h2>
+         <h2>✦ The Dream-Go-Round ✦</h2>
 
-      <p>Discover a random dream from the archive.</p>
+         <p>Discover a random dream from the archive.</p>
 
-      <button id="randomDreamButton" type="button">
-         Discover a Random Dream
-      </button>
+         <button id="randomDreamButton" type="button">
+            Discover a Random Dream
+         </button>
 
-      <div id="randomDreamDisplay" hidden></div>
+         <div id="randomDreamDisplay" hidden></div>
 
+      </div>
    </div>
 
    <!-- DREAM ARCHIVE -->

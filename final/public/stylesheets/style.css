@@ -18,14 +18,6 @@ body {
    padding: 0;
    background-color: #f3eff8;
    color: #30283d;
-   /* Background image */
-   background-image:
-      linear-gradient(rgba(35, 25, 55, 0.25), rgba(35, 25, 55, 0.4)),
-      url("/stylesheets/images/dream-background.png");
-
-   background-size: cover;
-   background-position: center;
-   background-repeat: no-repeat;
 }
 
 /* ------------------------------
@@ -195,6 +187,19 @@ button {
    color: white;
 }
 
+.interactive-container {
+   width: calc(100% + 80px);
+   min-height: 100vh;
+   margin: -40px -40px 0;
+   padding: 20px;
+   background-image:
+      linear-gradient(rgba(35, 25, 55, 0.25), rgba(35, 25, 55, 0.4)),
+      url("/stylesheets/images/dream-background.png");
+
+   background-size: cover;
+   background-position: center;
+   background-repeat: no-repeat;
+}
 /* ------------------------------
    FORM
 ------------------------------ */
@@ -339,7 +344,18 @@ button {
 }
 
 .dream-archive-container {
-   width: 100%;
+   width: calc(100% + 80px);
+   min-height: 100vh;
+   margin: -40px -40px 0;
+   background: #2d2152;
+   background: linear-gradient(
+      180deg,
+      rgba(45, 33, 82, 1) 0%,
+      rgba(99, 81, 136, 1) 23%,
+      rgba(159, 134, 195, 1) 51%,
+      rgba(210, 179, 245, 1) 82%,
+      rgba(243, 235, 255, 1) 99%
+   );
    display: block;
 }
 
@@ -620,6 +636,16 @@ button:hover {
    /* Main page spacing */
    .main-content {
       padding: 15px;
+   }
+
+   .interactive-container {
+      width: calc(100% + 30px);
+      margin: -15px -15px 0;
+   }
+
+   .dream-archive-container {
+      width: calc(100% + 30px);
+      margin: -15px -15px 0;
    }
 
    /* Intro and form */
