@@ -2,9 +2,13 @@
    GENERAL PAGE STYLING
 ------------------------------ */
 
+html {
+   scroll-behavior: smooth;
+}
+
 html,
 body {
-   overflow-x: hidden;
+   overflow-x: clip;
    width: 100%;
    font-family: Arial, Helvetica, sans-serif;
 }
@@ -173,6 +177,60 @@ button {
 .tutorial-overlay.hidden {
    opacity: 0;
    pointer-events: none;
+}
+
+/* ------------------------------
+   NAVIGATION
+------------------------------ */
+.nav-container {
+   position: sticky;
+   top: 0;
+   z-index: 100;
+   padding: 10px 24px;
+   background: linear-gradient(110deg, #2d2152, #47387a);
+   border-bottom: 2px solid #d2b3f5;
+   box-shadow: 0 4px 12px rgba(35, 25, 55, 0.2);
+}
+
+.nav-container nav {
+   max-width: 1200px;
+   margin: 0 auto;
+}
+
+.nav-container ul {
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   flex-wrap: wrap;
+   gap: 8px;
+   margin: 0;
+   padding: 0;
+   list-style: none;
+}
+
+.nav-container a {
+   display: block;
+   padding: 10px 18px;
+   border-radius: 999px;
+   color: #fff;
+   font-weight: 600;
+   text-align: center;
+   transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+}
+
+.nav-container a:hover,
+.nav-container a:focus-visible {
+   background-color: #d2b3f5;
+   color: #30283d;
+   outline: none;
+}
+
+#introContainer,
+#randomDream,
+#dreamEntries {
+   scroll-margin-top: 6rem;
 }
 
 /* ------------------------------
@@ -573,6 +631,7 @@ button {
    display: flex;
    flex-direction: row;
    justify-content: space-between;
+   padding: 2%;
 }
 
 /* DREAM CARD HOVER ANIMATION */
@@ -607,7 +666,7 @@ button:hover {
 /* BACKGROUND MUSIC BUTTON */
 #musicButton {
    position: fixed;
-   top: 20px;
+   top: 15px;
    right: 20px;
    z-index: 1100;
    padding: 10px 18px;
@@ -646,6 +705,19 @@ button:hover {
    .dream-archive-container {
       width: calc(100% + 30px);
       margin: -15px -15px 0;
+   }
+
+   .nav-container {
+      padding: 8px 10px;
+   }
+
+   .nav-container ul {
+      gap: 4px;
+   }
+
+   .nav-container a {
+      padding: 9px 12px;
+      font-size: 0.95rem;
    }
 
    /* Intro and form */

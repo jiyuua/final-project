@@ -48,7 +48,17 @@
 </div>
 
 {{! MAIN DREAM DIARY CONTENT}}
-<div class="main-content">
+{{! NAV BAR }}
+<div class="nav-container">
+   <nav aria-label="Main navigation">
+      <ul>
+         <li><a href="#introContainer">Submission</a></li>
+         <li><a href="#randomDream">Randomizer</a></li>
+         <li><a href="#dreamEntries">Entries</a></li>
+      </ul>
+   </nav>
+</div>
+<div class="main-content" id="introContainer">
    <div class="interactive-container">
       <h1>{{title}}</h1>
       <div class="intro-container">
@@ -133,7 +143,7 @@
       <p id="formMessage"></p>
 
       <!--  DREAM RANDOMIZER -->
-      <div class="random-dream-container">
+      <div class="random-dream-container" id="randomDream">
 
          <h2>✦ The Dream-Go-Round ✦</h2>
 
@@ -149,7 +159,7 @@
    </div>
 
    <!-- DREAM ARCHIVE -->
-   <div class="dream-archive-container">
+   <div class="dream-archive-container" id="dreamEntries">
       <div class="dream-title-container">
          <h1>Dream Archive</h1>
 
