@@ -258,6 +258,7 @@ button {
    background-position: center;
    background-repeat: no-repeat;
 }
+
 /* ------------------------------
    FORM
 ------------------------------ */
@@ -406,14 +407,12 @@ button {
    min-height: 100vh;
    margin: -40px -40px 0;
    background: #2d2152;
-   background: linear-gradient(
-      180deg,
-      rgba(45, 33, 82, 1) 0%,
-      rgba(99, 81, 136, 1) 23%,
-      rgba(159, 134, 195, 1) 51%,
-      rgba(210, 179, 245, 1) 82%,
-      rgba(243, 235, 255, 1) 99%
-   );
+   background: linear-gradient(180deg,
+         rgba(45, 33, 82, 1) 0%,
+         rgba(99, 81, 136, 1) 23%,
+         rgba(159, 134, 195, 1) 51%,
+         rgba(210, 179, 245, 1) 82%,
+         rgba(243, 235, 255, 1) 99%);
    display: block;
 }
 
@@ -692,6 +691,7 @@ button:hover {
 ------------------------------ */
 
 @media screen and (max-width: 600px) {
+
    /* Main page spacing */
    .main-content {
       padding: 15px;
@@ -718,6 +718,14 @@ button:hover {
    .nav-container a {
       padding: 9px 12px;
       font-size: 0.95rem;
+   }
+
+   /* Move music button below navbar on mobile */
+   #musicButton {
+      top: 65px;
+      right: 10px;
+      padding: 7px 12px;
+      font-size: 14px;
    }
 
    /* Intro and form */
@@ -826,10 +834,12 @@ button:hover {
 }
 
 @keyframes animateBg {
+
    0%,
    100% {
       transform: scale(1);
    }
+
    50% {
       transform: scale(1.2);
    }
@@ -885,6 +895,7 @@ button:hover {
       0 0 20px rgba(255, 255, 255, 0.1);
    animation: animate 3s linear infinite;
 }
+
 #loadingStars span::before {
    content: "";
    position: absolute;
@@ -894,14 +905,17 @@ button:hover {
    height: 1px;
    background: linear-gradient(90deg, #fff, transparent);
 }
+
 @keyframes animate {
    0% {
       transform: rotate(315deg) translateX(0);
       opacity: 1;
    }
+
    70% {
       opacity: 1;
    }
+
    100% {
       transform: rotate(315deg) translateX(-1000px);
       opacity: 0;
@@ -915,6 +929,7 @@ button:hover {
    animation-delay: 0s;
    animation-duration: 1s;
 }
+
 #loadingStars span:nth-child(2) {
    top: 0;
    right: 80px;
@@ -922,6 +937,7 @@ button:hover {
    animation-delay: 0.2s;
    animation-duration: 3s;
 }
+
 #loadingStars span:nth-child(3) {
    top: 80;
    right: 0px;
@@ -929,6 +945,7 @@ button:hover {
    animation-delay: 0.4s;
    animation-duration: 2s;
 }
+
 #loadingStars span:nth-child(4) {
    top: 0;
    right: 180px;
@@ -936,6 +953,7 @@ button:hover {
    animation-delay: 0.6s;
    animation-duration: 1.5s;
 }
+
 #loadingStars span:nth-child(5) {
    top: 0;
    right: 400px;
@@ -943,6 +961,7 @@ button:hover {
    animation-delay: 0.8s;
    animation-duration: 2.5s;
 }
+
 #loadingStars span:nth-child(6) {
    top: 0;
    right: 600px;
@@ -950,6 +969,7 @@ button:hover {
    animation-delay: 1s;
    animation-duration: 3s;
 }
+
 #loadingStars span:nth-child(7) {
    top: 300px;
    right: 0px;
@@ -957,6 +977,7 @@ button:hover {
    animation-delay: 1.2s;
    animation-duration: 1.75s;
 }
+
 #loadingStars span:nth-child(8) {
    top: 0px;
    right: 700px;
@@ -964,6 +985,7 @@ button:hover {
    animation-delay: 1.4s;
    animation-duration: 1.25s;
 }
+
 #loadingStars span:nth-child(9) {
    top: 0px;
    right: 1000px;
@@ -971,6 +993,7 @@ button:hover {
    animation-delay: 0.75s;
    animation-duration: 2.25s;
 }
+
 #loadingStars span:nth-child(9) {
    top: 0px;
    right: 450px;
