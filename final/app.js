@@ -5,11 +5,17 @@ var cookieParser = require("cookie-parser");
 var logger = require("morgan");
 
 var dotenv = require("dotenv");
-dotenv.config();
+dotenv.config({ path: path.join(__dirname, ".env") });
 
 const mongoose = require("mongoose");
+const mongoUrl = process.env.MONGODB_URL;
+
+if (!mongoUrl) {
+   throw new Error("MONGODB_URL is not set in the environment or final/.env.");
+}
+
 mongoose
-   .connect(process.env.MONGODB_URL, { dbName: "dream_diary" })
+   .connect(mongoUrl, { dbName: "dream_diary" })
    .then(function () {
       console.log("Connected to MongoDB!");
    })
