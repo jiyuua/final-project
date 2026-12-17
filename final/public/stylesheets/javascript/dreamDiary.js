@@ -96,8 +96,8 @@ dreamForm.addEventListener("submit", async function (event) {
 
       // Add all the information to the dream entry
       dreamEntry.appendChild(dreamTitle);
-      dreamEntry.appendChild(dreamDescription);
       dreamEntry.appendChild(filterContainer);
+      dreamEntry.appendChild(dreamDescription);
 
       // shooting star popup
       popupOpen();
